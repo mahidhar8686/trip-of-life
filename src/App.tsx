@@ -215,9 +215,156 @@ function Home(){
   </main>;
 }
 
-function Footer(){return <footer className="footer pty-footer"><div className="footer-top"><div><Link to="/" className="brand brand-light"><span className="pty-logo">t<span>o</span>l</span><span>trip <b>of life</b><small>TRAVEL, FEELING FULLY ALIVE</small></span></Link><p>Go beyond the usual. Come back with a story.</p><p className="pty-footer-contact"><Phone size={15}/> <a href="tel:+919964899995">+91 99648 99995</a></p><p className="pty-footer-contact"><Mail size={15}/> <a href="mailto:contact@tripoflife.in">contact@tripoflife.in</a></p></div><div className="footer-links"><div><b>Explore</b><Link to="/explore">Holiday packages</Link><Link to="/destinations">Destinations</Link><Link to="/stories">Travel stories</Link><Link to="/explore?style=Honeymoon">Honeymoon trips</Link></div><div><b>Popular places</b>{destinations.slice(-4).concat(destinations.slice(1,3)).map(d=><Link key={d.slug} to={'/destinations/'+d.slug}>{d.name}</Link>)}</div><div><b>Say hello</b><Link to="/about">Our story</Link><Link to="/contact">Contact us</Link><a href="mailto:contact@tripoflife.in">Email us</a></div></div></div><div className="footer-bottom"><span>© 2026 Trip of Life. All rights reserved.</span><span>Thoughtful travel. Lasting memories.</span><div className="social"><a href="#" aria-label="Instagram"><Instagram size={16}/></a><a href="#" aria-label="Facebook"><Facebook size={16}/></a><a href="#" aria-label="YouTube"><Youtube size={16}/></a></div></div></footer>}
+function Footer(){
+  const featuredPlaces=['kerala','manali','kashmir','thailand','vietnam','malaysia'].map(slug=>destinations.find(d=>d.slug===slug)).filter((d):d is Destination=>Boolean(d));
+  return <footer className="footer pty-footer pty-footer-v2">
+    <div className="pty-footer-main">
+      <div className="pty-footer-brand">
+        <Link to="/" className="brand brand-light"><span className="pty-logo">t<span>o</span>l</span><span>trip <b>of life</b><small>TRAVEL, FEELING FULLY ALIVE</small></span></Link>
+        <p>Thoughtful journeys, meaningful places and the freedom to travel your way. Tell us what matters to you — we'll help shape the rest.</p>
+        <div className="pty-footer-contact-list">
+          <a href="tel:+919964899995"><Phone size={17}/><span><small>CALL OUR TEAM</small><b>+91 99648 99995</b></span></a>
+          <a href="mailto:contact@tripoflife.in"><Mail size={17}/><span><small>EMAIL US</small><b>contact@tripoflife.in</b></span></a>
+        </div>
+      </div>
+      <div className="pty-footer-column">
+        <b>Explore</b>
+        <Link to="/explore">Explore all trips</Link>
+        <Link to="/destinations">All destinations</Link>
+        <Link to="/explore?style=Honeymoon">Honeymoon escapes</Link>
+        <Link to="/stories">Travel inspiration</Link>
+        <Link to="/about">About Trip of Life</Link>
+      </div>
+      <div className="pty-footer-column">
+        <b>Featured destinations</b>
+        {featuredPlaces.map(d=><Link key={d.slug} to={'/destinations/'+d.slug}>{d.name}</Link>)}
+      </div>
+      <div className="pty-footer-column pty-footer-plan">
+        <b>Plan your journey</b>
+        <p>Have a place in mind or need help choosing?</p>
+        <Link to="/contact" className="pty-footer-plan-link">Talk to our travel team <ArrowUpRight size={16}/></Link>
+        <span>Personalised planning · Real human support</span>
+      </div>
+    </div>
+    <div className="pty-footer-bottom-v2">
+      <span>© {new Date().getFullYear()} Trip of Life. All rights reserved.</span>
+      <span>Travel, feeling fully alive.</span>
+      <a href="mailto:contact@tripoflife.in">contact@tripoflife.in</a>
+    </div>
+  </footer>;
+}
 function PageShell({eyebrow,title,intro,children}:{eyebrow:string;title:React.ReactNode;intro:string;children:React.ReactNode}){return <main className="inner-page pty-inner"><div className="inner-hero"><Eyebrow>{eyebrow}</Eyebrow><h1>{title}</h1><p>{intro}</p></div><div className="inner-content">{children}</div></main>}
-function Explore(){const [params]=useSearchParams(),[sort,setSort]=useState('Recommended'),[filter,setFilter]=useState('All');const query=params.get('destination')||'',style=params.get('style')||'';const items=destinations.filter(d=>(!query||(d.name+' '+d.country).toLowerCase().includes(query.toLowerCase()))&&(filter==='All'||(d.price!==null&&(filter==='Under ₹50K'?d.price<50000:filter==='₹50K–₹1L'?d.price>=50000&&d.price<=100000:d.price>100000))));const sorted=[...items].sort((a,b)=>sort==='Price: low to high'?(a.price??Number.POSITIVE_INFINITY)-(b.price??Number.POSITIVE_INFINITY):sort==='Price: high to low'?(b.price??-1)-(a.price??-1):0);return <PageShell eyebrow="FIND YOUR NEXT CHAPTER" title={<>Your next great<br/><i>holiday starts here.</i></>} intro={style?style+' journeys, thoughtfully put together.':"Explore destinations and travel packages designed around the way you love to travel."}><SearchBar/><div className="pty-filterbar"><span><SlidersHorizontal size={16}/> Filter by budget</span>{['All','Under ₹50K','₹50K–₹1L','Above ₹1L'].map(x=><button className={filter===x?'active':''} onClick={()=>setFilter(x)} key={x}>{x}</button>)}<select value={sort} onChange={e=>setSort(e.target.value)}><option>Recommended</option><option>Price: low to high</option><option>Price: high to low</option></select></div><div className="pty-listing-grid">{sorted.map(d=><DestinationCard key={d.slug} d={d}/>)}</div>{sorted.length===0&&<p>No matching trips found. Try another destination.</p>}</PageShell>}
+function Explore(){
+  const [params]=useSearchParams();
+  const [sort,setSort]=useState('Recommended');
+  const [filter,setFilter]=useState('All destinations');
+  const query=params.get('destination')||'';
+  const style=params.get('style')||'';
+  const items=destinations.filter(d=>{
+    const matchesQuery=!query||(d.name+' '+d.country+' '+d.tag).toLowerCase().includes(query.toLowerCase());
+    const matchesFilter=
+      filter==='All destinations'||
+      (filter==='Under ₹50K'&&d.price!==null&&d.price<50000)||
+      (filter==='₹50K–₹1L'&&d.price!==null&&d.price>=50000&&d.price<=100000)||
+      (filter==='Above ₹1L'&&d.price!==null&&d.price>100000)||
+      (filter==='Price on request'&&d.price===null);
+    return matchesQuery&&matchesFilter;
+  });
+  const sorted=[...items].sort((a,b)=>
+    sort==='Price: low to high'?(a.price??Number.POSITIVE_INFINITY)-(b.price??Number.POSITIVE_INFINITY):
+    sort==='Price: high to low'?(b.price??-1)-(a.price??-1):0
+  );
+  const counts={
+    all:destinations.length,
+    under50:destinations.filter(d=>d.price!==null&&d.price<50000).length,
+    mid:destinations.filter(d=>d.price!==null&&d.price>=50000&&d.price<=100000).length,
+    above:destinations.filter(d=>d.price!==null&&d.price>100000).length,
+    quote:destinations.filter(d=>d.price===null).length
+  };
+  const shortcuts=['Kerala','Manali','Kashmir','Thailand','Vietnam','Malaysia'];
+  return <main className="pty-explore-page">
+    <section className="pty-explore-hero">
+      <div className="pty-explore-hero-image" style={{backgroundImage:'url('+photo('photo-1464822759023-fed622ff2c3b',1900)+')'}}/>
+      <div className="pty-explore-hero-shade"/>
+      <div className="pty-explore-hero-inner">
+        <div className="pty-explore-breadcrumb"><Link to="/">Home</Link><span>/</span><b>Explore trips</b></div>
+        <span className="pty-explore-eyebrow">A WORLD OF POSSIBILITIES</span>
+        <h1>{query?<>Explore <i>{query}</i></>:<>Your next great<br/><i>holiday starts here.</i></>}</h1>
+        <p>{style?style+' journeys, thoughtfully put together.':"Find the destination that feels right. Compare inspiring places, explore trip ideas and start planning with our travel team."}</p>
+        <div className="pty-explore-trust-pills">
+          <span><ShieldCheck size={16}/> Thoughtfully planned</span>
+          <span><Headphones size={16}/> Real human support</span>
+          <span><Compass size={16}/> Journeys made personal</span>
+        </div>
+      </div>
+      <div className="pty-explore-search-wrap"><SearchBar/></div>
+      <div className="pty-explore-hero-bottom"><span>START SOMEWHERE BEAUTIFUL</span><span>TRIP OF LIFE · TRAVEL, FEELING FULLY ALIVE</span></div>
+    </section>
+
+    <section className="pty-explore-results">
+      <div className="pty-explore-results-inner">
+        <div className="pty-explore-section-head">
+          <div>
+            <span className="pty-explore-eyebrow-blue">CURATED FOR YOUR NEXT GETAWAY</span>
+            <h2>Explore <i>destinations.</i></h2>
+            <p>From nearby escapes to faraway favourites, find a trip that matches your pace and plans.</p>
+          </div>
+          <div className="pty-explore-result-count"><strong>{sorted.length.toString().padStart(2,'0')}</strong><span>{sorted.length===1?'trip':'trips'} to explore</span></div>
+        </div>
+
+        <div className="pty-explore-shortcuts">
+          <span>POPULAR RIGHT NOW</span>
+          {shortcuts.map(name=><Link key={name} to={'/explore?destination='+encodeURIComponent(name)}>{name}<ArrowUpRight size={14}/></Link>)}
+        </div>
+
+        <div className="pty-explore-toolbar">
+          <div className="pty-explore-filters">
+            <span><SlidersHorizontal size={17}/> Refine your search</span>
+            {[
+              {label:'All destinations',count:counts.all},
+              {label:'Under ₹50K',count:counts.under50},
+              {label:'₹50K–₹1L',count:counts.mid},
+              {label:'Above ₹1L',count:counts.above},
+              {label:'Price on request',count:counts.quote}
+            ].map(option=><button type="button" key={option.label} className={filter===option.label?'active':''} onClick={()=>setFilter(option.label)} aria-pressed={filter===option.label}>
+              {option.label}<small>{option.count}</small>
+            </button>)}
+          </div>
+          <label className="pty-explore-sort"><span>Sort by</span><select value={sort} onChange={e=>setSort(e.target.value)}><option>Recommended</option><option>Price: low to high</option><option>Price: high to low</option></select></label>
+        </div>
+
+        {sorted.length>0?<div className="pty-explore-grid">
+          {sorted.map((d,index)=><Link key={d.slug} to={'/destinations/'+d.slug} className="pty-explore-card">
+            <div className="pty-explore-card-image">
+              <img src={photo(d.image,1000)} alt={d.name+' travel destination'} loading="lazy"/>
+              <span className="pty-explore-card-index">{String(index+1).padStart(2,'0')}</span>
+              <span className="pty-explore-card-tag">{d.tag}</span>
+              <span className="pty-explore-card-image-arrow"><ArrowUpRight size={19}/></span>
+              <div className="pty-explore-card-price">{d.price===null?<><small>PACKAGE PRICE</small><strong>Request a quote</strong></>:<><small>STARTING FROM</small><strong>{money(d.price)} <em>/ person</em></strong></>}</div>
+            </div>
+            <div className="pty-explore-card-content">
+              <div className="pty-explore-card-location"><MapPin size={14}/>{d.country}</div>
+              <h3>{d.name}</h3>
+              <p>{d.blurb}</p>
+              <div className="pty-explore-card-footer">
+                <span><CalendarDays size={15}/>{d.days==='Custom itinerary'?'Flexible itinerary':d.days}</span>
+                <b>Explore trip <ArrowUpRight size={16}/></b>
+              </div>
+            </div>
+          </Link>)}
+        </div>:<div className="pty-explore-empty">
+          <span><Compass size={27}/></span><div><h3>No trips match those filters.</h3><p>Try another destination or clear the budget filter to see every available trip.</p><button type="button" onClick={()=>setFilter('All destinations')}>Show all destinations <ArrowRight size={16}/></button></div>
+        </div>}
+
+        <div className="pty-explore-bottom-cta">
+          <div><span>CAN'T FIND THE RIGHT TRIP?</span><h3>Tell us what you have in mind.</h3><p>Share your dates, budget and travel style. Our team will help you shape the right journey.</p></div>
+          <Link to="/contact">Plan with our team <ArrowRight size={17}/></Link>
+        </div>
+      </div>
+    </section>
+  </main>;
+}
+
 function Destinations(){return <PageShell eyebrow="A WORLD OF POSSIBILITIES" title={<>Find the place<br/><i>that moves you.</i></>} intro="From tropical islands to culture-rich cities, discover destinations for your next story."><div className="pty-listing-grid">{destinations.map(d=><DestinationCard key={d.slug} d={d}/>)}</div></PageShell>}
 
 const keralaStayOptions = [
