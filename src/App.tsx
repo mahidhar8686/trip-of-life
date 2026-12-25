@@ -66,6 +66,7 @@ function Home(){
     setSaved(current=>current.includes(slug)?current.filter(item=>item!==slug):[...current,slug]);
   };
   return <main className="tol-home-v2">
+    <div className="tol-scroll-stage">
     <section className="tol-hero">
       <div className="tol-hero-inner">
         <div className="tol-hero-heading">
@@ -126,6 +127,7 @@ function Home(){
         </article>)}
       </div>
     </section>
+    </div>
 
     <section className="pty-budget tol-budget">
       <div className="pty-budget-copy"><Eyebrow light>GOOD TRIPS, AT YOUR PACE</Eyebrow><h2>Find a trip that<br/>fits your <i>budget.</i></h2><p>Start with a number. We'll help you find somewhere wonderful.</p><Link to="/explore" className="btn btn-cream">See all packages <ArrowRight size={16}/></Link></div>
