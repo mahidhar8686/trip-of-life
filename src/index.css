@@ -38,9 +38,11 @@ body:has(.tol-home-v2) .tol-header .pty-nav a{display:flex;align-items:center;ga
 body:has(.tol-home-v2) .tol-header .head-actions .text-link{color:#1a2e58;font-size:12px}
 body:has(.tol-home-v2) .tol-header .head-actions .btn{background:#4169e1;border-radius:28px;padding:12px 20px;color:#fff}
 body:has(.tol-home-v2) .tol-header .mobile-toggle{color:#1a2e58}
-.tol-home-v2{background:#fff;color:#15181a;overflow:hidden}
+.tol-home-v2{background:#fff;color:#15181a;overflow-x:clip}
+.tol-scroll-stage{position:relative;isolation:isolate}
 .tol-hero{
-  position:relative;padding:19px 0 23px;
+  position:sticky;top:0;z-index:0;align-self:start;
+  padding:19px 0 23px;
   background:radial-gradient(ellipse at 48% 32%,#f2f6ff 0%,#e3edff 42%,#c8d9ff 100%);
   overflow:hidden;
 }
@@ -94,6 +96,7 @@ body:has(.tol-home-v2) .tol-header .mobile-toggle{color:#1a2e58}
 .tol-trust-line{display:flex;justify-content:center;align-items:center;gap:13px;flex-wrap:wrap;padding:13px 20px 0;color:#1a2a4a;font-size:12px}
 .tol-trust-line b{font-weight:800}.tol-trust-line i{font-style:normal;color:#a8c1ff}
 .tol-favourites{
+  position:relative;z-index:2;
   display:grid;grid-template-columns:280px minmax(0,1fr);gap:35px;align-items:center;
   min-height:530px;padding:76px 3.2vw 66px;background:#17191c;color:#fff;
   border-radius:52px 52px 0 0;position:relative;overflow:hidden;
@@ -123,7 +126,7 @@ body:has(.tol-home-v2) .tol-header .mobile-toggle{color:#1a2e58}
 .tol-fav-card-copy strong small{font:500 9px "DM Sans",sans-serif}
 .tol-heart{position:absolute;z-index:3;right:12px;top:12px;width:34px;height:34px;border:1px solid #ffffff85;border-radius:50%;background:#26365b65;color:#fff;display:grid;place-items:center;cursor:pointer}
 .tol-heart.saved{background:#fff;color:#d94e54;border-color:#fff}
-.tol-budget{margin-top:0}
+.tol-budget{position:relative;z-index:2;margin-top:0}
 .tol-home-v2 .pty-popular{background:#f4f7ff}
 .tol-home-v2 .pty-popular-grid .pty-destination-card{border-radius:16px}
 .tol-home-v2 .pty-vibe{background:#18356f}
