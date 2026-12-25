@@ -35,7 +35,15 @@ function Home(){
   const [activeFilter,setActiveFilter]=useState('Trending');
   const [search,setSearch]=useState('');
   const [saved,setSaved]=useState<string[]>([]);
-  const featured=useMemo(()=>destinations.filter(d=>budget==='All budgets'||(d.price!==null&&(budget==='Under ₹50K'?d.price<50000:budget==='₹50K–₹1L'?d.price>=50000&&d.price<=100000:d.price>100000))),[budget]);
+  const budgetDestinations=useMemo(()=>['kerala','manali','kashmir','thailand','vietnam','malaysia'].map(slug=>destinations.find(d=>d.slug===slug)).filter((d):d is Destination=>Boolean(d)),[]);
+  const featuredBudgetDestinations=useMemo(()=>budget==='All budgets'?budgetDestinations:budgetDestinations.filter(d=>d.price!==null&&(budget==='Under ₹50K'?d.price<50000:budget==='₹50K–₹1L'?d.price>=50000&&d.price<=100000:d.price>100000)),[budget,budgetDestinations]);
+  const budgetCounts=useMemo(()=>({
+    all:budgetDestinations.length,
+    under50:budgetDestinations.filter(d=>d.price!==null&&d.price<50000).length,
+    mid:budgetDestinations.filter(d=>d.price!==null&&d.price>=50000&&d.price<=100000).length,
+    above:budgetDestinations.filter(d=>d.price!==null&&d.price>100000).length,
+    quote:budgetDestinations.filter(d=>d.price===null).length
+  }),[budgetDestinations]);
   const dealCards=[
     {d:destinations.find(d=>d.slug==='kerala')!,label:'Backwater & hill escapes',ribbon:'FEATURED'},
     {d:destinations.find(d=>d.slug==='manali')!,label:'Himalayan mountain escape',ribbon:'FEATURED'},
@@ -132,9 +140,61 @@ function Home(){
     </section>
     </div>
 
-    <section className="pty-budget tol-budget">
-      <div className="pty-budget-copy"><Eyebrow light>GOOD TRIPS, AT YOUR PACE</Eyebrow><h2>Find a trip that<br/>fits your <i>budget.</i></h2><p>Start with a number. We'll help you find somewhere wonderful.</p><Link to="/explore" className="btn btn-cream">See all packages <ArrowRight size={16}/></Link></div>
-      <div className="pty-budget-panel"><div className="pty-budget-tabs">{['All budgets','Under ₹50K','₹50K–₹1L','Above ₹1L'].map(x=><button className={budget===x?'active':''} onClick={()=>setBudget(x)} key={x}>{x}</button>)}</div><div className="pty-budget-list">{featured.slice(0,4).map(d=><Link key={d.slug} to={'/destinations/'+d.slug}><img src={photo(d.image,220)} alt={d.name}/><span><b>{d.name}</b><small>{d.days} · {d.tag}</small></span><strong>{money(d.price)} <ArrowUpRight size={15}/></strong></Link>)}{featured.length===0&&<p>No packages in this range yet.</p>}</div></div>
+    <section className="tol-budget-discovery" id="budget-discovery">
+      <div className="tol-budget-top">
+        <div className="tol-budget-intro">
+          <span className="tol-budget-kicker">PLAN A TRIP THAT FEELS RIGHT</span>
+          <h2>Find a trip that<br/>fits your <i>budget.</i></h2>
+          <p>Explore six handpicked destinations, compare the currently listed starting rates and discover the kind of journey waiting for you. For places without a confirmed package rate, request a personalised quote.</p>
+          <Link to="/contact" className="tol-budget-help-link">Need help choosing? Talk to our travel team <ArrowUpRight size={17}/></Link>
+        </div>
+        <div className="tol-budget-summary">
+          <div className="tol-budget-summary-main"><span>CURATED FOR YOUR NEXT GETAWAY</span><strong>06</strong><b>destinations to discover</b></div>
+          <div className="tol-budget-summary-foot">
+            <div><strong>{budgetCounts.quote}</strong><span>Custom quote options</span></div>
+            <div><strong>3</strong><span>Budget ranges</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div className="tol-budget-browser">
+        <div className="tol-budget-browser-head">
+          <div><span className="tol-budget-kicker">EXPLORE BY PRICE</span><h3>Choose your budget range</h3><p>Rates shown are indicative starting prices where available.</p></div>
+          <span className="tol-budget-result-count">{featuredBudgetDestinations.length} {featuredBudgetDestinations.length===1?'destination':'destinations'}</span>
+        </div>
+        <div className="tol-budget-tabs" role="group" aria-label="Filter destinations by budget">
+          {[
+            {label:'All budgets',count:budgetCounts.all},
+            {label:'Under ₹50K',count:budgetCounts.under50},
+            {label:'₹50K–₹1L',count:budgetCounts.mid},
+            {label:'Above ₹1L',count:budgetCounts.above}
+          ].map(option=><button type="button" className={budget===option.label?'active':''} onClick={()=>setBudget(option.label)} key={option.label} aria-pressed={budget===option.label}>
+            <span>{option.label}</span><small>{option.count}</small>
+          </button>)}
+        </div>
+        {featuredBudgetDestinations.length>0?<div className="tol-budget-grid">
+          {featuredBudgetDestinations.map((d,index)=><Link key={d.slug} to={'/destinations/'+d.slug} className="tol-budget-card">
+            <div className="tol-budget-card-image">
+              <img src={photo(d.image,900)} alt={d.name+' travel destination'} loading="lazy"/>
+              <span className="tol-budget-card-number">{String(index+1).padStart(2,'0')}</span>
+              {d.price===null?<span className="tol-budget-quote-badge">PERSONALISED QUOTE</span>:<span className="tol-budget-price-badge">FROM {money(d.price)} <small>/ PERSON</small></span>}
+            </div>
+            <div className="tol-budget-card-content">
+              <div className="tol-budget-card-meta"><span><MapPin size={14}/>{d.country}</span><span>{d.tag}</span></div>
+              <h4>{d.name}</h4>
+              <p>{d.blurb}</p>
+              <div className="tol-budget-card-bottom">
+                <span className="tol-budget-duration"><CalendarDays size={15}/>{d.days==='Custom itinerary'?'Flexible itinerary':d.days}</span>
+                <span className="tol-budget-card-action">Explore trip <ArrowUpRight size={17}/></span>
+              </div>
+            </div>
+          </Link>)}
+        </div>:<div className="tol-budget-empty">
+          <span className="tol-budget-empty-icon"><Compass size={25}/></span>
+          <div><h4>Let’s plan a trip in this range.</h4><p>We’re confirming package rates for this budget range. Tell us your travel dates and preferences, and our team will prepare a personalised option.</p><Link to="/contact">Request a tailored quote <ArrowRight size={16}/></Link></div>
+        </div>}
+        <div className="tol-budget-footnote"><Info size={16}/><p>Four destinations are currently shown as personalised-quote options. Package price, season, hotel category and final inclusions will be confirmed by the Trip of Life team before booking.</p></div>
+      </div>
     </section>
 
     <section className="section pty-section pty-popular">
