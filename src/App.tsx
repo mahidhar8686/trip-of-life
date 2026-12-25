@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Routes, Route, Link, useLocation, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Menu, X, Search, MapPin, CalendarDays, Users, Sparkles, ShieldCheck, Headphones, Heart, ChevronDown, Instagram, Facebook, Youtube, Mail, Phone, Check, SlidersHorizontal, Clock3, Plane, BadgePercent, Star, Compass } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Menu, X, Search, MapPin, CalendarDays, Users, Sparkles, ShieldCheck, Headphones, Heart, ChevronDown, Instagram, Facebook, Youtube, Mail, Phone, Check, SlidersHorizontal, Clock3, Plane, BadgePercent, Star, Compass, CarFront, BedDouble, Info } from 'lucide-react';
 
 type Destination = { slug:string; name:string; country:string; days:string; price:number | null; tag:string; image:string; blurb:string; };
 const photo=(id:string,w=1100)=>'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w='+w+'&q=85';
