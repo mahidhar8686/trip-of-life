@@ -284,8 +284,6 @@ function Explore(){
   const shortcuts=['Kerala','Manali','Kashmir','Thailand','Vietnam','Malaysia'];
   return <main className="pty-explore-page">
     <section className="pty-explore-hero">
-      <div className="pty-explore-hero-image" style={{backgroundImage:'url('+photo('photo-1464822759023-fed622ff2c3b',1900)+')'}}/>
-      <div className="pty-explore-hero-shade"/>
       <div className="pty-explore-hero-inner">
         <div className="pty-explore-breadcrumb"><Link to="/">Home</Link><span>/</span><b>Explore trips</b></div>
         <span className="pty-explore-eyebrow">A WORLD OF POSSIBILITIES</span>
@@ -296,6 +294,14 @@ function Explore(){
           <span><Headphones size={16}/> Real human support</span>
           <span><Compass size={16}/> Journeys made personal</span>
         </div>
+      </div>
+      <div className="pty-explore-hero-visual" aria-label="Travel inspiration photography">
+        <img className="pty-explore-hero-main-photo" src={photo('photo-1789930721074-cc959c7ddff3',1500)} alt="Munnar tea gardens and green mountain landscape"/>
+        <div className="pty-explore-hero-secondary-photo">
+          <img src={photo('photo-1720250581812-b6bbf0c05cd2',700)} alt="Kerala backwaters and houseboat"/>
+          <span>Find your kind of escape</span>
+        </div>
+        <div className="pty-explore-hero-photo-note"><span>CURATED JOURNEYS</span><b>Six destinations to begin with</b></div>
       </div>
       <div className="pty-explore-search-wrap"><SearchBar/></div>
       <div className="pty-explore-hero-bottom"><span>START SOMEWHERE BEAUTIFUL</span><span>TRIP OF LIFE · TRAVEL, FEELING FULLY ALIVE</span></div>
@@ -336,15 +342,15 @@ function Explore(){
         {sorted.length>0?<div className="pty-explore-grid">
           {sorted.map((d,index)=><Link key={d.slug} to={'/destinations/'+d.slug} className="pty-explore-card">
             <div className="pty-explore-card-image">
-              <img src={photo(d.image,1000)} alt={d.name+' travel destination'} loading="lazy"/>
+              <img src={photo(d.image,1200)} alt={d.name+' travel destination'} loading="lazy"/>
               <span className="pty-explore-card-index">{String(index+1).padStart(2,'0')}</span>
               <span className="pty-explore-card-tag">{d.tag}</span>
               <span className="pty-explore-card-image-arrow"><ArrowUpRight size={19}/></span>
-              <div className="pty-explore-card-price">{d.price===null?<><small>PACKAGE PRICE</small><strong>Request a quote</strong></>:<><small>STARTING FROM</small><strong>{money(d.price)} <em>/ person</em></strong></>}</div>
             </div>
             <div className="pty-explore-card-content">
               <div className="pty-explore-card-location"><MapPin size={14}/>{d.country}</div>
               <h3>{d.name}</h3>
+              <div className="pty-explore-card-price">{d.price===null?<><small>PACKAGE PRICE</small><strong>Request a quote</strong></>:<><small>STARTING FROM</small><strong>{money(d.price)} <em>/ person</em></strong></>}</div>
               <p>{d.blurb}</p>
               <div className="pty-explore-card-footer">
                 <span><CalendarDays size={15}/>{d.days==='Custom itinerary'?'Flexible itinerary':d.days}</span>
@@ -455,8 +461,6 @@ function KeralaPackagePage(){
   const scrollTo=(id:string)=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
   return <main className="kerala-page">
     <section className="kerala-hero">
-      <img className="kerala-hero-image" src={photo('photo-1792767556926-d2c4233a8ca0',1800)} alt="Kerala backwaters and traditional houseboat"/>
-      <div className="kerala-hero-shade"/>
       <div className="kerala-hero-content">
         <div className="kerala-breadcrumb"><Link to="/">Home</Link><span>/</span><Link to="/destinations">Destinations</Link><span>/</span><b>Kerala</b></div>
         <span className="kerala-eyebrow">GOD'S OWN COUNTRY</span>
@@ -471,12 +475,23 @@ function KeralaPackagePage(){
           <button type="button" className="kerala-primary-btn" onClick={()=>scrollTo('kerala-pricing')}>Choose your stay <ArrowRight size={16}/></button>
           <a href="tel:+919964899995" className="kerala-hero-call"><Phone size={16}/> +91 99648 99995</a>
         </div>
+        <div className="kerala-hero-proof"><span><ShieldCheck size={16}/> Thoughtfully planned</span><span><Headphones size={16}/> Human support</span></div>
       </div>
-      <div className="kerala-hero-price">
-        <span>PACKAGE STARTING FROM</span>
-        <strong>₹12,000 <small>/ person</small></strong>
-        <p>3 Star Premium · Off Season</p>
-        <span className="kerala-price-note">Seasonal rates and stay options below</span>
+      <div className="kerala-hero-visual">
+        <div className="kerala-hero-gallery">
+          <img className="kerala-hero-image" src={photo('photo-1792767556926-d2c4233a8ca0',1600)} alt="Traditional Kerala houseboat on the backwaters"/>
+          <div className="kerala-hero-gallery-stack">
+            <img src={photo('photo-1789930721074-cc959c7ddff3',700)} alt="Munnar tea plantations and mountain hills"/>
+            <img src={photo('photo-1713717857196-4fc8abfcc1a5',700)} alt="Athirappilly waterfall and tropical forest"/>
+          </div>
+          <span className="kerala-hero-gallery-caption">KOCHI · MUNNAR · ALLEPPEY</span>
+        </div>
+        <div className="kerala-hero-price">
+          <span>PACKAGE STARTING FROM</span>
+          <strong>₹12,000 <small>/ person</small></strong>
+          <p>3 Star Premium · Off Season</p>
+          <span className="kerala-price-note">Seasonal rates and stay options below</span>
+        </div>
       </div>
     </section>
 
