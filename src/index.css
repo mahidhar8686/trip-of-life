@@ -705,3 +705,31 @@ body:has(.tol-home-v2) .tol-header .mobile-toggle{color:#1a2e58}
   .kerala-enquiry-two-col{grid-template-columns:1fr}
   .kerala-last-cta h2{font-size:27px}
 }
+
+
+/* Match the site chrome to the larger Kerala package-page typography. */
+body:has(.kerala-page) .tol-header .pty-nav a,
+body:has(.kerala-page) .tol-header .pty-nav button{font-size:14px}
+body:has(.kerala-page) .tol-header .head-actions{font-size:14px;gap:22px}
+body:has(.kerala-page) .tol-header .head-actions .text-link{font-size:14px}
+body:has(.kerala-page) .tol-header .head-actions .btn{font-size:13px}
+body:has(.kerala-page) .tol-header .brand{font-size:18px}
+body:has(.kerala-page) .tol-header .brand small{font-size:9px}
+body:has(.kerala-page) .pty-footer .footer-top>div>p{font-size:14px;line-height:1.65}
+body:has(.kerala-page) .pty-footer .footer-links{font-size:14px;gap:58px}
+body:has(.kerala-page) .pty-footer .footer-links a{font-size:13px;line-height:1.55}
+body:has(.kerala-page) .pty-footer .footer-links b{font-size:14px}
+body:has(.kerala-page) .pty-footer .footer-bottom{font-size:12px}
+body:has(.kerala-page) .pty-footer .brand small{font-size:9px}
+@media(max-width:1000px){
+ body:has(.kerala-page) .tol-header .pty-nav a,
+ body:has(.kerala-page) .tol-header .pty-nav button{font-size:13px}
+ body:has(.kerala-page) .pty-footer .footer-links{gap:34px}
+}
+@media(max-width:760px){
+ body:has(.kerala-page) .tol-header .pty-nav a,
+ body:has(.kerala-page) .tol-header .pty-nav button{font-size:14px}
+ body:has(.kerala-page) .pty-footer .footer-links{gap:26px}
+ body:has(.kerala-page) .pty-footer .footer-links a{font-size:13px}
+ body:has(.kerala-page) .pty-footer .footer-bottom{font-size:11px}
+}
