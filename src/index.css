@@ -18,3 +18,158 @@
 @media(max-width:1000px){.pty-nav{gap:13px}.pty-nav a,.pty-nav button{font-size:10px}.pty-section{padding:75px 6%}.pty-budget{padding:65px 6%;gap:4%}.pty-popular-grid{grid-template-columns:repeat(2,1fr)}.pty-listing-grid{grid-template-columns:repeat(2,1fr)}.pty-trust{padding-left:5%;padding-right:5%}.pty-trust>div{padding-left:8px}}
 @media(max-width:760px){.pty-header{height:72px}.pty-nav{display:none;position:absolute;top:72px;left:0;right:0;background:white;padding:22px;align-items:flex-start;flex-direction:column}.pty-nav.open{display:flex}.pty-header .head-actions{display:none}.pty-mega{top:72px;grid-template-columns:1fr;padding:20px;gap:20px}.mega-links{grid-template-columns:repeat(2,1fr)}.pty-hero{height:570px}.pty-hero-content{padding:100px 7% 25px}.pty-hero h1{letter-spacing:-2.5px}.pty-vertical{display:none}.pty-search-wrap{margin:-28px 12px 0;padding:0}.pty-search{grid-template-columns:1fr 1fr;gap:12px}.pty-search label{border:0;padding:5px}.pty-search .search-btn{grid-column:span 2;margin:0}.pty-trust{grid-template-columns:1fr 1fr;gap:20px;padding:30px 7%}.pty-trust>div:nth-child(2){border:0}.pty-section-heading{display:block}.pty-section-heading>p{margin-top:15px}.pty-style-grid{grid-template-columns:1fr 1fr}.pty-style-card{height:250px}.pty-feature-grid{grid-template-columns:1fr 1fr;grid-template-rows:240px 240px}.pty-feature-grid .large{grid-row:span 2}.pty-feature-grid .pty-destination-card{height:240px}.pty-feature-grid .large{height:495px}.pty-budget{grid-template-columns:1fr;padding:55px 7%}.pty-vibe{grid-template-columns:1fr}.pty-vibe-image{min-height:270px}.pty-vibe-content{padding:50px 8%}.pty-reviews{grid-template-columns:1fr}.pty-review-cards{margin-top:25px}.pty-story-grid{grid-template-columns:1fr 1fr}.pty-story-grid .pty-story-main{grid-column:span 2}.pty-partners>div{gap:20px}.pty-detail-content{grid-template-columns:1fr;padding:50px 7%}.pty-inner .inner-content{padding:35px 6% 70px}}
 @media(max-width:520px){.pty-hero{height:530px;min-height:530px}.pty-hero h1{font-size:49px}.pty-hero-content p{font-size:12px}.pty-hero-foot{font-size:7px;letter-spacing:1px}.pty-search{grid-template-columns:1fr}.pty-search .search-btn{grid-column:auto}.pty-trust{grid-template-columns:1fr 1fr;gap:15px 8px}.pty-trust>div{border:0;padding:0}.pty-trust b{font-size:10px}.pty-trust small{font-size:8px}.pty-section{padding:65px 6%}.pty-section h2,.pty-budget h2,.pty-vibe h2,.pty-reviews h2,.pty-offers h2{font-size:38px}.pty-style-card{height:225px}.pty-style-card h3{font-size:17px}.pty-style-card p{font-size:9px}.pty-feature-grid{display:grid;grid-template-columns:1fr;grid-template-rows:300px 240px 240px}.pty-feature-grid .large,.pty-feature-grid .pty-destination-card{height:240px;grid-row:auto}.pty-budget-panel{padding:14px}.pty-budget-tabs button{font-size:9px;padding:8px}.pty-popular-grid,.pty-listing-grid{grid-template-columns:1fr}.pty-popular-grid .pty-destination-card{height:270px}.pty-review-cards{grid-template-columns:1fr}.pty-review-cards p{min-height:auto}.pty-offers{padding:55px 7%}.pty-offer-stamp{width:115px;height:115px;flex:none}.pty-offer-stamp b{font-size:15px}.pty-offer-stamp svg{width:25px}.pty-story-grid{grid-template-columns:1fr}.pty-story-grid .pty-story-main{grid-column:auto}.pty-story-grid .pty-story-main img,.pty-story-grid img{height:220px}.pty-partners h2{font-size:30px}.pty-partners>div{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pty-footer .footer-links{gap:22px;flex-wrap:wrap}.pty-inner .inner-hero{padding:65px 7% 50px}.pty-inner .inner-hero h1{font-size:47px;letter-spacing:-2px}.pty-filterbar select{margin-left:0}.pty-detail-hero{height:450px}.pty-detail-hero>div{left:7%;right:7%;top:25%}.pty-detail h1{font-size:52px}.pty-detail-content{padding:45px 7%}.pty-about-image{height:280px}.pty-about-copy{grid-template-columns:1fr;margin:40px 0}.pty-about-copy .btn{grid-column:auto}.pty-about-copy h2{font-size:36px}.pty-contact .contact-form{padding:22px}}
+
+
+/* =========================================================
+   Trip of Life — destination discovery homepage (reference-led)
+   Scoped to the homepage so inner pages keep their own layout.
+   ========================================================= */
+body:has(.tol-home-v2){background:#fff}
+body:has(.tol-home-v2) .tol-header{
+  height:78px;background:linear-gradient(110deg,#d5f39d 0%,#e5f7c8 52%,#d9f3a9 100%);
+  box-shadow:none;padding:0 max(4.5vw,calc((100vw - 1510px)/2));position:relative;z-index:30;
+}
+body:has(.tol-home-v2) .tol-header .pty-logo{background:#08ad69;color:#fff;border-radius:12px}
+body:has(.tol-home-v2) .tol-header .pty-logo span{color:#d7fa9b}
+body:has(.tol-home-v2) .tol-header .pty-nav{gap:25px}
+body:has(.tol-home-v2) .tol-header .pty-nav a,
+body:has(.tol-home-v2) .tol-header .pty-nav button{font-size:13px;color:#17211a;font-weight:600}
+body:has(.tol-home-v2) .tol-header .pty-nav a{display:flex;align-items:center;gap:6px}
+body:has(.tol-home-v2) .tol-header .head-actions .text-link{color:#18231a;font-size:12px}
+body:has(.tol-home-v2) .tol-header .head-actions .btn{background:#08ad69;border-radius:28px;padding:12px 20px;color:#fff}
+body:has(.tol-home-v2) .tol-header .mobile-toggle{color:#18231a}
+.tol-home-v2{background:#fff;color:#15181a;overflow:hidden}
+.tol-hero{
+  position:relative;padding:19px 0 23px;
+  background:radial-gradient(ellipse at 48% 32%,#effbd5 0%,#e2f7bd 42%,#c9ef8d 100%);
+  overflow:hidden;
+}
+.tol-hero-inner{max-width:1050px;margin:0 auto;padding:0 20px;text-align:center}
+.tol-hero-heading h1{
+  font:900 clamp(30px,3.2vw,48px)/1.13 Manrope, sans-serif;letter-spacing:-1.9px;
+  margin:12px 0 13px;color:#17191a;
+}
+.tol-hero-heading h1 em{font:italic 500 1.02em Georgia,serif;letter-spacing:-1.2px}
+.tol-hero-heading h1 span{font-size:.62em;color:#6aa1bb;vertical-align:middle}
+.tol-hero-heading p{margin:0 0 16px;color:#374b32;font-size:12px;font-weight:600}
+.tol-search{
+  width:min(470px,92vw);height:54px;margin:0 auto 13px;padding:5px 6px 5px 17px;
+  display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #a9e976;
+  border-radius:32px;box-shadow:0 5px 18px #5d922a18;
+}
+.tol-search>svg{flex:none;color:#66746a}
+.tol-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#202620;font:500 13px "DM Sans",sans-serif}
+.tol-search input::placeholder{color:#68736a}
+.tol-search button{width:40px;height:40px;border:0;border-radius:50%;background:#08ad69;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .2s}
+.tol-search button:hover{transform:scale(1.05)}
+.tol-filter-pills{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 19px}
+.tol-filter-pills button{
+  border:1px solid #e0e5da;background:#fff;color:#1e2520;border-radius:30px;padding:9px 16px;
+  font:600 11px "DM Sans",sans-serif;box-shadow:0 2px 5px #3c5b2510;cursor:pointer;transition:all .2s;
+}
+.tol-filter-pills button.active{background:#17191c;color:#fff;border-color:#17191c}
+.tol-filter-pills button:hover{border-color:#08ad69}
+.tol-deal-row-wrap{position:relative;padding:0 44px}
+.tol-deal-track{display:flex;gap:12px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:0 0 3px}
+.tol-deal-track::-webkit-scrollbar,.tol-fav-track::-webkit-scrollbar{display:none}
+.tol-deal-card{
+  position:relative;isolation:isolate;display:block;flex:0 0 clamp(220px,15vw,300px);height:132px;
+  overflow:hidden;border-radius:19px;color:#fff;text-decoration:none;background:#294b4e;
+}
+.tol-deal-card:after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(90deg,#081b1ac9 0%,#102a2a6b 55%,#07191c14 100%)}
+.tol-deal-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.tol-deal-card:hover>img{transform:scale(1.06)}
+.tol-deal-ribbon{position:absolute;z-index:2;right:0;top:14px;padding:5px 12px 5px 15px;background:#f15c2a;color:#fff;font-size:8px;font-weight:800;letter-spacing:.7px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,8% 50%)}
+.tol-deal-copy{position:absolute;z-index:1;left:17px;right:12px;bottom:12px;text-align:left}
+.tol-deal-copy>small{display:block;font-size:10px;color:#edf5f2;margin-bottom:3px}
+.tol-deal-copy h2{font:900 20px/1.05 Manrope,sans-serif;margin:0 0 11px;letter-spacing:-.4px;color:#fff}
+.tol-deal-copy>span{font-size:8px;letter-spacing:1.9px;color:#f1f5f3}
+.tol-deal-copy>strong{display:block;font:800 17px Manrope;color:#fff;margin-top:2px}
+.tol-deal-copy>strong small{font:500 8px "DM Sans",sans-serif;letter-spacing:.6px}
+.tol-track-arrow{
+  position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;
+  background:#343b40;color:#fff;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 3px 12px #0002;
+}
+.tol-track-arrow.left{left:27px}.tol-track-arrow.right{right:27px}
+.tol-trust-line{display:flex;justify-content:center;align-items:center;gap:13px;flex-wrap:wrap;padding:13px 20px 0;color:#20291d;font-size:12px}
+.tol-trust-line b{font-weight:800}.tol-trust-line i{font-style:normal;color:#85a56b}
+.tol-favourites{
+  display:grid;grid-template-columns:280px minmax(0,1fr);gap:35px;align-items:center;
+  min-height:530px;padding:76px 3.2vw 66px;background:#17191c;color:#fff;
+  border-radius:52px 52px 0 0;position:relative;overflow:hidden;
+}
+.tol-fav-intro{padding-left:max(0px,calc((100vw - 1500px)/2));align-self:center}
+.tol-section-kicker{font:700 9px "DM Sans",sans-serif;letter-spacing:2px;color:#9cba81}
+.tol-fav-intro h2{font:900 clamp(27px,2.2vw,39px)/1.26 Manrope,sans-serif;letter-spacing:-1.3px;color:#fff;margin:15px 0 13px}
+.tol-fav-intro h2 b{color:#c8ec9c}
+.tol-fav-intro>p{max-width:255px;font-size:11px;line-height:1.7;color:#b9bec0;margin:0 0 19px}
+.tol-fav-tags{display:flex;flex-wrap:wrap;gap:8px;max-width:260px}
+.tol-fav-tags a{display:flex;align-items:center;gap:5px;padding:8px 11px;border:1px solid #697176;border-radius:24px;color:#f4f5f4;text-decoration:none;font-size:9px;font-weight:700}
+.tol-fav-tags a:hover{border-color:#c8ec9c;color:#c8ec9c}
+.tol-fav-controls{display:flex;gap:10px;margin-top:24px}
+.tol-fav-controls button{width:34px;height:34px;border:1px solid #687176;border-radius:50%;background:transparent;color:#fff;font-size:23px;line-height:1;cursor:pointer}
+.tol-fav-controls button:hover{background:#fff;color:#17191c}
+.tol-fav-track{display:flex;gap:17px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:5px 4px 10px}
+.tol-fav-card{position:relative;flex:0 0 clamp(225px,16vw,285px);height:405px;border-radius:19px;overflow:hidden;background:#26363a}
+.tol-fav-link{position:absolute;inset:0;color:#fff;text-decoration:none}
+.tol-fav-link:after{content:"";position:absolute;inset:28% 0 0;background:linear-gradient(180deg,transparent 0%,#09151ad9 100%)}
+.tol-fav-link>img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.tol-fav-card:hover .tol-fav-link>img{transform:scale(1.05)}
+.tol-fav-country{position:absolute;z-index:1;left:50%;bottom:121px;transform:translateX(-50%);padding:5px 10px;border-radius:20px;background:#ffffff30;border:1px solid #ffffff72;font-size:8px;font-weight:800;white-space:nowrap}
+.tol-fav-card-copy{position:absolute;z-index:1;left:15px;right:15px;bottom:17px;text-align:center}
+.tol-fav-card-copy h3{font:900 16px/1.25 Manrope,sans-serif;letter-spacing:-.25px;margin:0 0 7px;color:#fff}
+.tol-fav-card-copy p{font-size:9px;line-height:1.45;color:#e4ecea;margin:0 0 11px}
+.tol-fav-card-copy strong{font:800 13px Manrope;color:#fff}
+.tol-fav-card-copy strong small{font:500 9px "DM Sans",sans-serif}
+.tol-heart{position:absolute;z-index:3;right:12px;top:12px;width:34px;height:34px;border:1px solid #ffffff85;border-radius:50%;background:#26323865;color:#fff;display:grid;place-items:center;cursor:pointer}
+.tol-heart.saved{background:#fff;color:#d94e54;border-color:#fff}
+.tol-budget{margin-top:0}
+.tol-home-v2 .pty-popular{background:#f5f7f2}
+.tol-home-v2 .pty-popular-grid .pty-destination-card{border-radius:16px}
+.tol-home-v2 .pty-vibe{background:#0f3541}
+.tol-home-v2 .pty-review-cards article{border-radius:15px}
+.tol-home-v2 .pty-offers{background:#123f4b}
+.tol-home-v2 .pty-story-grid img{border-radius:13px}
+@media(max-width:1100px){
+  .tol-favourites{grid-template-columns:230px minmax(0,1fr);gap:22px;padding-left:4vw;padding-right:4vw}
+  .tol-fav-intro{padding-left:0}
+  .tol-fav-card{flex-basis:245px}
+}
+@media(max-width:760px){
+  body:has(.tol-home-v2) .tol-header{height:72px;padding:0 5%}
+  body:has(.tol-home-v2) .tol-header .pty-nav{top:72px}
+  .tol-hero{padding:18px 0 18px}
+  .tol-hero-heading h1{font-size:clamp(27px,6vw,38px);letter-spacing:-1.2px}
+  .tol-hero-heading p{font-size:10px}
+  .tol-filter-pills{gap:7px;margin-bottom:16px}
+  .tol-filter-pills button{padding:8px 12px;font-size:10px}
+  .tol-deal-row-wrap{padding:0 32px}
+  .tol-deal-card{flex-basis:235px;height:125px}
+  .tol-track-arrow{width:30px;height:30px;font-size:22px}
+  .tol-track-arrow.left{left:8px}.tol-track-arrow.right{right:8px}
+  .tol-trust-line{gap:8px;font-size:10px;padding-top:12px}
+  .tol-favourites{display:block;min-height:0;padding:48px 5% 42px;border-radius:34px 34px 0 0}
+  .tol-fav-intro h2{font-size:30px}
+  .tol-fav-intro>p{max-width:340px}
+  .tol-fav-tags{max-width:none}
+  .tol-fav-controls{display:none}
+  .tol-fav-track{margin-top:22px;margin-right:-5vw;padding-right:5vw}
+  .tol-fav-card{flex-basis:230px;height:350px}
+  .tol-fav-country{bottom:110px}
+}
+@media(max-width:520px){
+  .tol-hero-inner{padding:0 14px}
+  .tol-hero-heading h1{font-size:28px;line-height:1.18}
+  .tol-hero-heading p{font-size:9px}
+  .tol-search{height:50px;width:94%;margin-bottom:12px}
+  .tol-search button{width:38px;height:38px}
+  .tol-deal-row-wrap{padding:0 22px}
+  .tol-deal-card{flex-basis:215px;height:118px}
+  .tol-deal-copy h2{font-size:18px}
+  .tol-trust-line{font-size:9px;gap:6px}
+  .tol-favourites{padding:42px 6% 35px}
+  .tol-fav-card{flex-basis:215px;height:330px}
+  .tol-fav-card-copy h3{font-size:14px}
+  .tol-home-v2 .pty-section{padding:60px 6%}
+  .tol-home-v2 .pty-budget{padding:52px 6%}
+}
