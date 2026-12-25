@@ -159,7 +159,325 @@ function Footer(){return <footer className="footer pty-footer"><div className="f
 function PageShell({eyebrow,title,intro,children}:{eyebrow:string;title:React.ReactNode;intro:string;children:React.ReactNode}){return <main className="inner-page pty-inner"><div className="inner-hero"><Eyebrow>{eyebrow}</Eyebrow><h1>{title}</h1><p>{intro}</p></div><div className="inner-content">{children}</div></main>}
 function Explore(){const [params]=useSearchParams(),[sort,setSort]=useState('Recommended'),[filter,setFilter]=useState('All');const query=params.get('destination')||'',style=params.get('style')||'';const items=destinations.filter(d=>(!query||(d.name+' '+d.country).toLowerCase().includes(query.toLowerCase()))&&(filter==='All'||(d.price!==null&&(filter==='Under ₹50K'?d.price<50000:filter==='₹50K–₹1L'?d.price>=50000&&d.price<=100000:d.price>100000))));const sorted=[...items].sort((a,b)=>sort==='Price: low to high'?(a.price??Number.POSITIVE_INFINITY)-(b.price??Number.POSITIVE_INFINITY):sort==='Price: high to low'?(b.price??-1)-(a.price??-1):0);return <PageShell eyebrow="FIND YOUR NEXT CHAPTER" title={<>Your next great<br/><i>holiday starts here.</i></>} intro={style?style+' journeys, thoughtfully put together.':"Explore destinations and travel packages designed around the way you love to travel."}><SearchBar/><div className="pty-filterbar"><span><SlidersHorizontal size={16}/> Filter by budget</span>{['All','Under ₹50K','₹50K–₹1L','Above ₹1L'].map(x=><button className={filter===x?'active':''} onClick={()=>setFilter(x)} key={x}>{x}</button>)}<select value={sort} onChange={e=>setSort(e.target.value)}><option>Recommended</option><option>Price: low to high</option><option>Price: high to low</option></select></div><div className="pty-listing-grid">{sorted.map(d=><DestinationCard key={d.slug} d={d}/>)}</div>{sorted.length===0&&<p>No matching trips found. Try another destination.</p>}</PageShell>}
 function Destinations(){return <PageShell eyebrow="A WORLD OF POSSIBILITIES" title={<>Find the place<br/><i>that moves you.</i></>} intro="From tropical islands to culture-rich cities, discover destinations for your next story."><div className="pty-listing-grid">{destinations.map(d=><DestinationCard key={d.slug} d={d}/>)}</div></PageShell>}
-function DestinationDetail(){const {pathname}=useLocation(),slug=pathname.split('/').pop(),d=destinations.find(x=>x.slug===slug);if(!d)return <PageShell eyebrow="DESTINATION" title={<>A new place<br/><i>awaits.</i></>} intro="This destination is not in our collection yet."><Link className="btn btn-dark" to="/destinations">Explore destinations</Link></PageShell>;return <main className="pty-detail"><div className="pty-detail-hero"><img src={photo(d.image,1800)}/><div><Eyebrow light>{d.country} · {d.tag}</Eyebrow><h1>{d.name}<br/><i>is calling.</i></h1><p>{d.blurb}</p></div></div><section className="pty-detail-content"><div><Eyebrow>YOUR JOURNEY, YOUR WAY</Eyebrow><h2>A little more<br/><i>about {d.name}.</i></h2><p>{d.blurb} We can help shape a trip around your dates, interests and pace, with thoughtful stays and experiences along the way.</p><div className="pty-detail-facts"><span><Clock3/> {d.days}</span><span><Compass/> Curated experiences</span><span><Headphones/> Human support</span></div></div><aside><small>{d.price===null?'PRICE ON REQUEST':'PACKAGE STARTING FROM'}</small><strong>{money(d.price)}</strong>{d.price!==null&&<span>per person · indicative price</span>}<Link to={'/contact?destination='+encodeURIComponent(d.name)} className="btn btn-dark">Plan this trip <ArrowRight size={16}/></Link><small>Final quote depends on dates, flights and stay preferences.</small></aside></section><section className="section pty-section"><Eyebrow>MORE PLACES TO FALL IN LOVE WITH</Eyebrow><div className="pty-listing-grid">{destinations.filter(x=>x.slug!==d.slug).slice(0,3).map(x=><DestinationCard key={x.slug} d={x}/>)}</div></section></main>}
+
+const keralaStayOptions = [
+  {name:'3 Star Premium',off:12000,season:13500,description:'Comfortable premium hotel stay'},
+  {name:'4 Star Premium',off:14250,season:15500,description:'An elevated hotel experience'},
+  {name:'4 Star Luxury',off:18500,season:20500,description:'A more indulgent stay category'}
+] as const;
+
+function KeralaPackagePage(){
+  const [stay,setStay]=useState('3 Star Premium');
+  const [season,setSeason]=useState<'off'|'season'>('off');
+  const [travellers,setTravellers]=useState(2);
+  const [travelWith,setTravelWith]=useState('Family');
+  const [travelDate,setTravelDate]=useState('');
+  const [name,setName]=useState('');
+  const [email,setEmail]=useState('');
+  const [phone,setPhone]=useState('');
+  const [sent,setSent]=useState(false);
+  const selectedStay=keralaStayOptions.find(option=>option.name===stay)??keralaStayOptions[0];
+  const perPerson=selectedStay[season];
+  const estimatedTotal=perPerson*travellers;
+  const enquiryMail='mailto:contact@tripoflife.in?subject='+encodeURIComponent('Kerala 3 Nights / 4 Days package enquiry')+'&body='+encodeURIComponent(
+    'Kerala package enquiry\n\n'+
+    'Name: '+name+'\n'+
+    'Email: '+email+'\n'+
+    'Phone: '+phone+'\n'+
+    'Travel date: '+(travelDate||'To be decided')+'\n'+
+    'Travelling with: '+travelWith+'\n'+
+    'Travellers: '+travellers+'\n'+
+    'Stay category: '+stay+'\n'+
+    'Season rate selected: '+(season==='off'?'Off Season':'Season')+'\n'+
+    'Indicative price per person: ₹'+perPerson.toLocaleString('en-IN')+'\n'+
+    'Indicative package total: ₹'+estimatedTotal.toLocaleString('en-IN')+'\n\n'+
+    'Please confirm availability, season classification, taxes (if applicable), houseboat details and final quotation.'
+  );
+  const dayPlans=[
+    {
+     day:'01',title:'Kochi to Munnar',route:'KOCHI → ATHIRAPPILLY → MUNNAR',tag:'WATERFALLS & MOUNTAIN ROADS',
+     image:'photo-1713717857196-4fc8abfcc1a5',alt:'Athirappilly Waterfalls surrounded by Kerala rainforest',
+     timing:'Arrival around 9:00 AM',
+     steps:[
+        {label:'Morning · 9:00 AM',text:'Arrive at Cochin International Airport or Ernakulam Railway Station.'},
+        {label:'Private transfer',text:'Board your designated private cab and proceed to Athirappilly Waterfalls, also known as the famous Bahubali Waterfalls.'},
+        {label:'En route to Munnar',text:'Continue towards Munnar with stops at Cheeyappara Waterfalls, Valara Waterfalls and a guided local Spice Plantation walk.'},
+        {label:'Evening',text:'Check in to your hotel in Munnar and take rest.'}
+      ],
+     stay:'Overnight stay in Munnar'
+    },
+    {
+     day:'02',title:'Munnar sightseeing',route:'MUNNAR LOCAL SIGHTSEEING',tag:'TEA GARDENS & MISTY VALLEYS',
+     image:'photo-1789930721074-cc959c7ddff3',alt:'Rolling tea plantations and green hills in Munnar',
+     timing:'Full day',
+     steps:[
+        {label:'Breakfast',text:'Enjoy a freshly prepared breakfast at your hotel.'},
+        {label:'Nature & wildlife',text:'Visit Eravikulam National Park, the natural habitat of the endangered Nilgiri Tahr.'},
+        {label:'Munnar highlights',text:'Cover Photo Point, Elephant Park, Tea Factory & Museum, Mattupetty Dam, Echo Point and Kundala Dam.'},
+        {label:'Optional evening',text:'Visit the Fusion Show in Munnar, if time permits. Show tickets and extra activities are not included in the package.'},
+        {label:'Night',text:'Return to the hotel for a peaceful night’s rest.'}
+      ],
+     stay:'Second overnight stay in Munnar'
+    },
+    {
+     day:'03',title:'Munnar to Alleppey',route:'MUNNAR → ALLEPPEY',tag:'PRIVATE HOUSEBOAT EXPERIENCE',
+     image:'photo-1720250581812-b6bbf0c05cd2',alt:'Traditional Kerala houseboat cruising on the Alleppey backwaters',
+     timing:'Houseboat check-in at 2:00 PM',
+     steps:[
+        {label:'After breakfast',text:'Check out from your Munnar hotel and drive towards the serene backwaters of Alleppey.'},
+        {label:'2:00 PM · Houseboat check-in',text:'Check in to your traditional private houseboat and settle into your comfortable cabin.'},
+        {label:'Backwater cruise',text:'Unwind and enjoy an immersive cruise across the tranquil Kerala backwaters.'},
+        {label:'Meals on the houseboat',text:'Welcome drinks, authentic lunch, traditional evening snacks and freshly prepared dinner are included.'},
+        {label:'Overnight',text:'Enjoy the overnight stay experience inside your houseboat cabin.'}
+      ],
+     stay:'Private houseboat stay in Alleppey'
+    },
+    {
+     day:'04',title:'Alleppey to Cochin',route:'ALLEPPEY → KOCHI',tag:'HERITAGE & COASTAL CHARM',
+     image:'photo-1723913094952-ebc958fa0fc2',alt:'Traditional Chinese fishing nets at Fort Kochi during sunset',
+     timing:'After breakfast',
+     steps:[
+        {label:'Morning',text:'After breakfast, check out and head towards Cochin.'},
+        {label:'Heritage & waterfront',text:'Visit Fort Cochin and Marine Drive.'},
+        {label:'Culture & history',text:'Cover Mattancherry Dutch Palace, St. Francis Church and Jew Street.'},
+        {label:'Departure transfer',text:'Drop at Cochin Airport or Railway Station for your onward journey.'}
+      ],
+     stay:'Tour concludes in Cochin'
+    }
+  ];
+  const scrollTo=(id:string)=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+  return <main className="kerala-page">
+    <section className="kerala-hero">
+      <img className="kerala-hero-image" src={photo('photo-1792767556926-d2c4233a8ca0',1800)} alt="Kerala backwaters and traditional houseboat"/>
+      <div className="kerala-hero-shade"/>
+      <div className="kerala-hero-content">
+        <div className="kerala-breadcrumb"><Link to="/">Home</Link><span>/</span><Link to="/destinations">Destinations</Link><span>/</span><b>Kerala</b></div>
+        <span className="kerala-eyebrow">GOD'S OWN COUNTRY</span>
+        <h1>Kerala</h1>
+        <p className="kerala-hero-subtitle">A little mountain air. A little backwater magic.</p>
+        <div className="kerala-hero-pills">
+          <span><CalendarDays size={15}/> 3 Nights / 4 Days</span>
+          <span><Users size={15}/> Family & Bachelor's</span>
+          <span><MapPin size={15}/> Kochi · Munnar · Alleppey</span>
+        </div>
+        <div className="kerala-hero-actions">
+          <button type="button" className="kerala-primary-btn" onClick={()=>scrollTo('kerala-pricing')}>Choose your stay <ArrowRight size={16}/></button>
+          <a href="tel:+919964899995" className="kerala-hero-call"><Phone size={16}/> +91 99648 99995</a>
+        </div>
+      </div>
+      <div className="kerala-hero-price">
+        <span>PACKAGE STARTING FROM</span>
+        <strong>₹12,000 <small>/ person</small></strong>
+        <p>3 Star Premium · Off Season</p>
+        <span className="kerala-price-note">Seasonal rates and stay options below</span>
+      </div>
+    </section>
+
+    <section className="kerala-facts">
+      <div><span className="kerala-fact-icon"><Clock3/></span><span><b>3 Nights / 4 Days</b><small>Four-day itinerary</small></span></div>
+      <div><span className="kerala-fact-icon"><MapPin/></span><span><b>3 key destinations</b><small>Kochi · Munnar · Alleppey</small></span></div>
+      <div><span className="kerala-fact-icon"><CarFront/></span><span><b>Private AC vehicle</b><small>Transfers & sightseeing</small></span></div>
+      <div><span className="kerala-fact-icon"><BedDouble/></span><span><b>Hotel + houseboat</b><small>2 Munnar nights + 1 houseboat night</small></span></div>
+    </section>
+
+    <nav className="kerala-jump-nav" aria-label="Kerala package sections">
+      <button type="button" onClick={()=>scrollTo('kerala-overview')}>Overview</button>
+      <button type="button" onClick={()=>scrollTo('kerala-itinerary')}>Day-wise itinerary</button>
+      <button type="button" onClick={()=>scrollTo('kerala-pricing')}>Stay & pricing</button>
+      <button type="button" onClick={()=>scrollTo('kerala-inclusions')}>Inclusions</button>
+      <button type="button" onClick={()=>scrollTo('kerala-cancellation')}>Cancellation</button>
+    </nav>
+
+    <section className="kerala-section kerala-overview" id="kerala-overview">
+      <div className="kerala-section-heading">
+        <span className="kerala-eyebrow-blue">YOUR KERALA GETAWAY</span>
+        <h2>Four days. Three destinations.<br/><i>One beautiful journey.</i></h2>
+        <p>A family and bachelor's package that brings together Athirappilly's waterfalls, Munnar's tea-covered hills and an overnight private houseboat experience in Alleppey.</p>
+      </div>
+      <div className="kerala-route-card">
+        <div className="kerala-route-title"><span>YOUR TRAVEL ROUTE</span><small>Arrival and departure via Cochin</small></div>
+        <div className="kerala-route-line">
+          {[
+            {name:'Kochi',detail:'Airport / Railway arrival',night:''},
+            {name:'Athirappilly',detail:'Waterfall stop',night:''},
+            {name:'Munnar',detail:'Hotel stay',night:'2 Nights'},
+            {name:'Alleppey',detail:'Private houseboat',night:'1 Night'},
+            {name:'Kochi',detail:'Airport / Railway drop',night:''}
+          ].map((stop,index)=><div className="kerala-route-stop" key={stop.name+index}>
+            <span className="kerala-route-dot">{String(index+1).padStart(2,'0')}</span>
+            <b>{stop.name}</b><small>{stop.detail}</small>{stop.night&&<em>{stop.night}</em>}
+          </div>)}
+        </div>
+        <p className="kerala-route-footnote">Hotel and houseboat nights are shown from the day-wise itinerary in your package brochure.</p>
+      </div>
+    </section>
+
+    <section className="kerala-section kerala-itinerary" id="kerala-itinerary">
+      <div className="kerala-section-heading">
+        <span className="kerala-eyebrow-blue">THE JOURNEY, DAY BY DAY</span>
+        <h2>Your 3-night / 4-day<br/><i>Kerala itinerary.</i></h2>
+        <p>Follow the route from Kochi to the hills of Munnar, then slow down on the Alleppey backwaters before returning to Cochin.</p>
+      </div>
+      <div className="kerala-day-list">
+        {dayPlans.map((day,index)=><article className="kerala-day-card" key={day.day}>
+          <div className="kerala-day-image-wrap">
+            <img src={photo(day.image,1200)} alt={day.alt} loading={index===0?'eager':'lazy'}/>
+            <span className="kerala-day-number">DAY {day.day}</span>
+            <span className="kerala-day-photo-caption">{day.tag}</span>
+          </div>
+          <div className="kerala-day-content">
+            <div className="kerala-day-heading">
+              <div><span>{day.route}</span><h3>{day.title}</h3></div>
+              <small>{day.timing}</small>
+            </div>
+            <div className="kerala-day-steps">
+              {day.steps.map((step,i)=><div className="kerala-day-step" key={step.label+i}>
+                <span className="kerala-step-marker">{String(i+1).padStart(2,'0')}</span>
+                <p><b>{step.label}</b>{step.text}</p>
+              </div>)}
+            </div>
+            <div className="kerala-day-stay"><BedDouble size={16}/>{day.stay}</div>
+          </div>
+        </article>)}
+      </div>
+    </section>
+
+    <section className="kerala-pricing-section" id="kerala-pricing">
+      <div className="kerala-section kerala-pricing-inner">
+        <div className="kerala-section-heading">
+          <span className="kerala-eyebrow-blue">CHOOSE YOUR STAY</span>
+          <h2>Find the stay that<br/><i>fits your trip.</i></h2>
+          <p>All brochure rates below are per person. Select a hotel category and season to see an indicative package estimate.</p>
+        </div>
+        <div className="kerala-rate-grid">
+          {keralaStayOptions.map(option=><button type="button" key={option.name} className={'kerala-rate-card '+(stay===option.name?'selected':'')} onClick={()=>setStay(option.name)} aria-pressed={stay===option.name}>
+            <span className="kerala-rate-select">{stay===option.name?<Check size={14}/>:<span/>}</span>
+            <small>HOTEL CATEGORY</small>
+            <h3>{option.name}</h3>
+            <p>{option.description}</p>
+            <div><span>OFF SEASON</span><b>₹{option.off.toLocaleString('en-IN')}</b></div>
+            <div><span>SEASON</span><b>₹{option.season.toLocaleString('en-IN')}</b></div>
+            <em>Per person</em>
+          </button>)}
+        </div>
+        <div className="kerala-price-builder">
+          <div className="kerala-builder-copy">
+            <span className="kerala-eyebrow-blue">YOUR PACKAGE ESTIMATE</span>
+            <h3>Make your selection</h3>
+            <p>Choose a rate from the brochure and tell us how many people are travelling. The travel team will confirm availability and the applicable season for your dates.</p>
+          </div>
+          <div className="kerala-builder-fields">
+            <label>Stay category<select value={stay} onChange={e=>setStay(e.target.value)}>{keralaStayOptions.map(option=><option key={option.name}>{option.name}</option>)}</select></label>
+            <label>Rate type<select value={season} onChange={e=>setSeason(e.target.value as 'off'|'season')}><option value="off">Off Season</option><option value="season">Season</option></select></label>
+            <label>Travellers<select value={travellers} onChange={e=>setTravellers(Number(e.target.value))}>{[1,2,3,4,5,6,7,8,9,10].map(count=><option key={count} value={count}>{count} {count===1?'traveller':'travellers'}</option>)}</select></label>
+          </div>
+          <div className="kerala-price-total">
+            <div><small>SELECTED RATE</small><b>₹{perPerson.toLocaleString('en-IN')} <span>/ person</span></b><small>{stay} · {season==='off'?'Off Season':'Season'}</small></div>
+            <div><small>ESTIMATED PACKAGE TOTAL</small><strong>₹{estimatedTotal.toLocaleString('en-IN')}</strong><small>{travellers} {travellers===1?'traveller':'travellers'} · before any separately payable extras</small></div>
+            <button type="button" onClick={()=>scrollTo('kerala-enquiry')}>Enquire with this selection <ArrowRight size={16}/></button>
+          </div>
+          <p className="kerala-price-disclaimer">The brochure does not specify season date ranges. Final season classification, availability and quotation must be confirmed by Trip of Life before payment. Entrance fees and optional activities are excluded as listed below.</p>
+        </div>
+      </div>
+    </section>
+
+    <section className="kerala-section kerala-inclusions-section" id="kerala-inclusions">
+      <div className="kerala-section-heading">
+        <span className="kerala-eyebrow-blue">PACKAGE DETAILS</span>
+        <h2>What’s covered.<br/><i>What’s not.</i></h2>
+        <p>These inclusions and exclusions are transcribed from the 3N / 4D package brochure.</p>
+      </div>
+      <div className="kerala-inclusion-grid">
+        <div className="kerala-inclusion-card included">
+          <h3><Check size={19}/> Inclusions</h3>
+          <ul>
+            <li>Hotel stays.</li>
+            <li>Daily breakfast, except Day 1.</li>
+            <li>Private AC vehicle for all transfers and sightseeing. AC may be switched off in hilly areas.</li>
+            <li>All tolls, parking, state taxes and driver allowance.</li>
+            <li>24/7 assistance.</li>
+            <li>Private houseboat stay and the houseboat meals listed in the Day 3 itinerary.</li>
+          </ul>
+        </div>
+        <div className="kerala-inclusion-card excluded">
+          <h3><X size={19}/> Exclusions</h3>
+          <ul>
+            <li>Flight / Train fare.</li>
+            <li>Entrance fees at monuments or attractions.</li>
+            <li>Extra activities such as boating, elephant rides, shows and zipline.</li>
+            <li>Personal expenses, tips and travel insurance.</li>
+            <li>Anything not specifically mentioned under “Inclusions”.</li>
+          </ul>
+        </div>
+      </div>
+      <div className="kerala-important-note"><Info size={18}/><p><b>Please note:</b> Eravikulam National Park, attraction entry tickets, boating, elephant rides and optional shows may involve separate charges. The PDF lists entry fees and extra activities under exclusions.</p></div>
+    </section>
+
+    <section className="kerala-cancellation-section" id="kerala-cancellation">
+      <div className="kerala-section kerala-cancellation-inner">
+        <div className="kerala-section-heading">
+          <span className="kerala-eyebrow-blue">BOOKING TERMS</span>
+          <h2>Cancellation <i>& refund.</i></h2>
+          <p>The cancellation schedule below follows the brochure's written-cancellation policy.</p>
+        </div>
+        <div className="kerala-cancellation-table-wrap">
+          <table className="kerala-cancellation-table">
+            <thead><tr><th>Time of written cancellation</th><th>Fee deducted (penalty)</th><th>Refund amount</th></tr></thead>
+            <tbody>
+              <tr><td>46 days or more before departure</td><td>Deposit amount only (usually 10–20% of package)</td><td>Approximately 80–90% of total package cost</td></tr>
+              <tr><td>30 to 45 days before departure</td><td>25% to 35% of total package cost</td><td>65% to 75% of total package cost</td></tr>
+              <tr><td>15 to 29 days before departure</td><td>50% of total package cost</td><td>50% of total package cost</td></tr>
+              <tr><td>8 to 14 days before departure</td><td>75% to 85% of total package cost</td><td>15% to 25% of total package cost</td></tr>
+              <tr><td>Within 7 days or “No Show”</td><td>100% of total package cost</td><td>No refund</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="kerala-cancellation-note">The brochure gives ranges for some cancellation periods and describes the initial deposit as “usually” 10–20%. The exact amount and applicable cancellation fee should be confirmed in writing in your booking confirmation.</p>
+        <div className="kerala-force-majeure">
+          <h3><ShieldCheck size={20}/> Important note: Force Majeure</h3>
+          <span>Unforeseen trip interruptions</span>
+          <div><b>No cash refunds</b><p>The brochure states that no cash refunds will be granted if the trip is delayed, altered or cancelled due to events beyond the operator’s control, including landslides, natural disasters such as floods or earthquakes, political strikes (bandhs), or sudden road blockages.</p></div>
+          <div><b>Future travel credits</b><p>Recoverable amounts will be converted into a Future Travel Credit valid for 12 months, which can be used for an upcoming booking.</p></div>
+          <div><b>Extra expenses</b><p>Additional costs caused by delays or emergency rerouting, such as extra hotel nights or alternative transport, must be borne by the traveller. The brochure recommends travel insurance.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section className="kerala-section kerala-enquiry-section" id="kerala-enquiry">
+      <div className="kerala-enquiry-panel">
+        <div className="kerala-enquiry-copy">
+          <span className="kerala-eyebrow-blue">LET'S PLAN YOUR KERALA TRIP</span>
+          <h2>Ready for your<br/><i>God’s Own Country</i> escape?</h2>
+          <p>Send your preferred travel details. Our team can confirm the season rate, stay availability, final inclusions and a booking quotation.</p>
+          <div className="kerala-direct-contact"><a href="tel:+919964899995"><Phone size={17}/> +91 99648 99995</a><a href="mailto:contact@tripoflife.in"><Mail size={17}/> contact@tripoflife.in</a></div>
+        </div>
+        <form className="kerala-enquiry-form" onSubmit={e=>{e.preventDefault();setSent(true);window.location.href=enquiryMail;}}>
+          {sent?<div className="kerala-enquiry-success"><Check size={28}/><h3>Your email app is opening.</h3><p>Send the prepared Kerala package enquiry to Trip of Life. This is an enquiry, not a confirmed booking.</p></div>:<>
+            <div className="kerala-enquiry-form-heading"><b>Kerala package enquiry</b><small>3 Nights / 4 Days · From ₹12,000 per person</small></div>
+            <label>Full name<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Your name"/></label>
+            <div className="kerala-enquiry-two-col">
+              <label>Email address<input required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>
+              <label>Phone number<input required type="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="+91"/></label>
+            </div>
+            <div className="kerala-enquiry-two-col">
+              <label>Preferred travel date<input type="date" value={travelDate} onChange={e=>setTravelDate(e.target.value)}/></label>
+              <label>Travelling with<select value={travelWith} onChange={e=>setTravelWith(e.target.value)}><option>Family</option><option>Bachelor's</option></select></label>
+            </div>
+            <div className="kerala-enquiry-summary"><span>{stay} · {season==='off'?'Off Season':'Season'}</span><b>₹{perPerson.toLocaleString('en-IN')} / person</b><small>Estimated for {travellers} travellers: ₹{estimatedTotal.toLocaleString('en-IN')}</small></div>
+            <button className="kerala-primary-btn" type="submit">Send package enquiry <ArrowRight size={16}/></button>
+            <small className="kerala-enquiry-legal">Your email app will open with these details addressed to contact@tripoflife.in. No payment is taken through this form.</small>
+          </>}
+        </form>
+      </div>
+    </section>
+    <section className="kerala-last-cta">
+      <div><span>TRIP OF LIFE · EVERY TRIP, A LIFETIME MEMORY.</span><h2>Make your next memory<br/><i>in Kerala.</i></h2></div>
+      <a href="tel:+919964899995"><Phone size={17}/> Call +91 99648 99995</a>
+    </section>
+  </main>;
+}
+
+function DestinationDetail(){const {pathname}=useLocation(),slug=pathname.split('/').pop(),d=destinations.find(x=>x.slug===slug);if(d?.slug==='kerala')return <KeralaPackagePage/>;if(!d)return <PageShell eyebrow="DESTINATION" title={<>A new place<br/><i>awaits.</i></>} intro="This destination is not in our collection yet."><Link className="btn btn-dark" to="/destinations">Explore destinations</Link></PageShell>;return <main className="pty-detail"><div className="pty-detail-hero"><img src={photo(d.image,1800)}/><div><Eyebrow light>{d.country} · {d.tag}</Eyebrow><h1>{d.name}<br/><i>is calling.</i></h1><p>{d.blurb}</p></div></div><section className="pty-detail-content"><div><Eyebrow>YOUR JOURNEY, YOUR WAY</Eyebrow><h2>A little more<br/><i>about {d.name}.</i></h2><p>{d.blurb} We can help shape a trip around your dates, interests and pace, with thoughtful stays and experiences along the way.</p><div className="pty-detail-facts"><span><Clock3/> {d.days}</span><span><Compass/> Curated experiences</span><span><Headphones/> Human support</span></div></div><aside><small>{d.price===null?'PRICE ON REQUEST':'PACKAGE STARTING FROM'}</small><strong>{money(d.price)}</strong>{d.price!==null&&<span>per person · indicative price</span>}<Link to={'/contact?destination='+encodeURIComponent(d.name)} className="btn btn-dark">Plan this trip <ArrowRight size={16}/></Link><small>Final quote depends on dates, flights and stay preferences.</small></aside></section><section className="section pty-section"><Eyebrow>MORE PLACES TO FALL IN LOVE WITH</Eyebrow><div className="pty-listing-grid">{destinations.filter(x=>x.slug!==d.slug).slice(0,3).map(x=><DestinationCard key={x.slug} d={x}/>)}</div></section></main>}
 function About(){return <PageShell eyebrow="A DIFFERENT KIND OF TRAVEL COMPANY" title={<>We believe in the<br/><i>feeling of elsewhere.</i></>} intro="Trip of Life is built around a simple idea: travel should feel like you. More curious, more connected, more alive."><div className="pty-about-image" style={{backgroundImage:'url('+photo('photo-1469474968028-56623f02e42e',1500)+')'}}/><div className="pty-about-copy"><h2>Less checklist.<br/><i>More connection.</i></h2><p>We bring together thoughtful planning, memorable places and the people who make a journey matter. Whether you know exactly where you want to go or only know how you want to feel, we start there.</p><Link to="/contact" className="btn btn-dark">Let's plan something <ArrowRight/></Link></div></PageShell>}
 function Stories(){return <PageShell eyebrow="NOTES FROM THE ROAD" title={<>A world of stories<br/><i>to get lost in.</i></>} intro="Ideas, inspiration and little reminders of why we travel."><div className="pty-listing-grid">{[{t:'A slower kind of Bali',i:'photo-1537996194471-e657df975ab4'},{t:'Finding quiet in the Alps',i:'photo-1464822759023-fed622ff2c3b'},{t:'Kyoto beyond the postcards',i:'photo-1493976040374-85c8e12f0c0e'}].map(x=><article className="trip-card" key={x.t}><img src={photo(x.i,850)}/><div className="trip-card-copy"><span>FIELD NOTES · TRAVEL INSPIRATION</span><h3>{x.t}</h3><div><b>Discover more</b><ArrowUpRight/></div></div></article>)}</div></PageShell>}
 function Contact(){const [sent,setSent]=useState(false),[name,setName]=useState(''),[email,setEmail]=useState(''),[destination,setDestination]=useState(new URLSearchParams(location.search).get('destination')||''),[details,setDetails]=useState('');const mail='mailto:contact@tripoflife.in?subject='+encodeURIComponent('Trip enquiry from '+name)+'&body='+encodeURIComponent('Name: '+name+'\nEmail: '+email+'\nDestination: '+destination+'\nTrip details: '+details);return <PageShell eyebrow="LET'S START SOMEWHERE" title={<>Tell us what<br/><i>you're dreaming of.</i></>} intro="A destination, a date, a feeling — tell us a little and a real travel planner will help shape the rest."><div className="contact-grid pty-contact"><div><h2>Good journeys<br/>start with a <i>hello.</i></h2><p>Share a few details and we'll help you explore the possibilities.</p><p><Mail size={17}/> <a href="mailto:contact@tripoflife.in">contact@tripoflife.in</a></p><p><Phone size={17}/> <a href="tel:+919964899995">+91 99648 99995</a></p></div><form className="contact-form" onSubmit={e=>{e.preventDefault();setSent(true);location.href=mail}}>{sent?<div className="success"><Check size={32}/><h3>Your email app is opening.</h3><p>Send the prepared enquiry to our travel team.</p></div>:<><label>Your name<input required value={name} onChange={e=>setName(e.target.value)} placeholder="How should we call you?"/></label><label>Email address<input required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label><label>Where would you love to go?<input value={destination} onChange={e=>setDestination(e.target.value)} placeholder="A place, a region or 'surprise me'"/></label><label>Tell us about your trip<textarea rows={4} value={details} onChange={e=>setDetails(e.target.value)} placeholder="Dates, travellers, budget and the kind of trip you imagine..."/></label><button className="btn btn-dark">Prepare my enquiry <ArrowRight size={16}/></button><small className="pty-form-note">This opens your email app. Online enquiry storage will need a connected backend.</small></>}</form></div></PageShell>}
