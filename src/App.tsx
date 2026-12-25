@@ -17,8 +17,7 @@ const destinations:Destination[]=[
 {slug:'singapore',name:'Singapore',country:'Singapore',days:'3 nights / 4 days',price:42900,tag:'Quick getaway',image:'photo-1525625293386-3f8f99389edd',blurb:'A compact city break with gardens, waterfronts and incredible food.'},
 {slug:'srilanka',name:'Sri Lanka',country:'Sri Lanka',days:'5 nights / 6 days',price:39900,tag:'Nature escape',image:'photo-1588598198321-9735fd5f5b7b',blurb:'Tea country, wildlife, surf beaches and warm island hospitality.'},
 {slug:'greece',name:'Greece',country:'Europe',days:'6 nights / 7 days',price:132000,tag:'Summer favourite',image:'photo-1533105079780-92b9be482077',blurb:'Whitewashed villages, blue horizons and delicious Mediterranean days.'},
-{slug:'mauritius',name:'Mauritius',country:'Mauritius',days:'5 nights / 6 days',price:89900,tag:'Beach & beyond',image:'photo-1519046904884-53103b34b206',blurb:'Beautiful beaches, lush interiors and a relaxed island rhythm.'}
- ,
+{slug:'mauritius',name:'Mauritius',country:'Mauritius',days:'5 nights / 6 days',price:89900,tag:'Beach & beyond',image:'photo-1519046904884-53103b34b206',blurb:'Beautiful beaches, lush interiors and a relaxed island rhythm.'},
 {slug:'kerala',name:'Kerala',country:'India',days:'Custom itinerary',price:null,tag:'Backwater & hill escapes',image:'photo-1792767556926-d2c4233a8ca0',blurb:'Palm-lined backwaters, quiet houseboat journeys and misty green hill country.'},
 {slug:'manali',name:'Manali',country:'India',days:'Custom itinerary',price:null,tag:'Himalayan escape',image:'photo-1678261151315-887e2dd253e8',blurb:'Snow-capped Himalayan views, pine forests and mountain-valley adventures.'},
 {slug:'kashmir',name:'Kashmir',country:'India',days:'Custom itinerary',price:null,tag:'Valley & lake escapes',image:'photo-1569852837213-00d97a707a83',blurb:'Peaceful Dal Lake scenes, mountain landscapes and beautiful valley experiences.'},
