@@ -26,22 +26,22 @@
    ========================================================= */
 body:has(.tol-home-v2){background:#fff}
 body:has(.tol-home-v2) .tol-header{
-  height:78px;background:linear-gradient(110deg,#d5f39d 0%,#e5f7c8 52%,#d9f3a9 100%);
+  height:78px;background:linear-gradient(110deg,#dce8ff 0%,#eef4ff 52%,#d4e2ff 100%);
   box-shadow:none;padding:0 max(4.5vw,calc((100vw - 1510px)/2));position:relative;z-index:30;
 }
-body:has(.tol-home-v2) .tol-header .pty-logo{background:#08ad69;color:#fff;border-radius:12px}
-body:has(.tol-home-v2) .tol-header .pty-logo span{color:#d7fa9b}
+body:has(.tol-home-v2) .tol-header .pty-logo{background:#4169e1;color:#fff;border-radius:12px}
+body:has(.tol-home-v2) .tol-header .pty-logo span{color:#e5edff}
 body:has(.tol-home-v2) .tol-header .pty-nav{gap:25px}
 body:has(.tol-home-v2) .tol-header .pty-nav a,
 body:has(.tol-home-v2) .tol-header .pty-nav button{font-size:13px;color:#17211a;font-weight:600}
 body:has(.tol-home-v2) .tol-header .pty-nav a{display:flex;align-items:center;gap:6px}
 body:has(.tol-home-v2) .tol-header .head-actions .text-link{color:#18231a;font-size:12px}
-body:has(.tol-home-v2) .tol-header .head-actions .btn{background:#08ad69;border-radius:28px;padding:12px 20px;color:#fff}
+body:has(.tol-home-v2) .tol-header .head-actions .btn{background:#4169e1;border-radius:28px;padding:12px 20px;color:#fff}
 body:has(.tol-home-v2) .tol-header .mobile-toggle{color:#18231a}
 .tol-home-v2{background:#fff;color:#15181a;overflow:hidden}
 .tol-hero{
   position:relative;padding:19px 0 23px;
-  background:radial-gradient(ellipse at 48% 32%,#effbd5 0%,#e2f7bd 42%,#c9ef8d 100%);
+  background:radial-gradient(ellipse at 48% 32%,#f2f6ff 0%,#e3edff 42%,#c8d9ff 100%);
   overflow:hidden;
 }
 .tol-hero-inner{max-width:1050px;margin:0 auto;padding:0 20px;text-align:center}
@@ -51,16 +51,16 @@ body:has(.tol-home-v2) .tol-header .mobile-toggle{color:#18231a}
 }
 .tol-hero-heading h1 em{font:italic 500 1.02em Georgia,serif;letter-spacing:-1.2px}
 .tol-hero-heading h1 span{font-size:.62em;color:#6aa1bb;vertical-align:middle}
-.tol-hero-heading p{margin:0 0 16px;color:#374b32;font-size:12px;font-weight:600}
+.tol-hero-heading p{margin:0 0 16px;color:#34415e;font-size:12px;font-weight:600}
 .tol-search{
   width:min(470px,92vw);height:54px;margin:0 auto 13px;padding:5px 6px 5px 17px;
-  display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #a9e976;
-  border-radius:32px;box-shadow:0 5px 18px #5d922a18;
+  display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #a9c2ff;
+  border-radius:32px;box-shadow:0 5px 18px #4169e11f;
 }
 .tol-search>svg{flex:none;color:#66746a}
 .tol-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#202620;font:500 13px "DM Sans",sans-serif}
 .tol-search input::placeholder{color:#68736a}
-.tol-search button{width:40px;height:40px;border:0;border-radius:50%;background:#08ad69;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .2s}
+.tol-search button{width:40px;height:40px;border:0;border-radius:50%;background:#4169e1;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .2s}
 .tol-search button:hover{transform:scale(1.05)}
 .tol-filter-pills{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 19px}
 .tol-filter-pills button{
@@ -68,7 +68,7 @@ body:has(.tol-home-v2) .tol-header .mobile-toggle{color:#18231a}
   font:600 11px "DM Sans",sans-serif;box-shadow:0 2px 5px #3c5b2510;cursor:pointer;transition:all .2s;
 }
 .tol-filter-pills button.active{background:#17191c;color:#fff;border-color:#17191c}
-.tol-filter-pills button:hover{border-color:#08ad69}
+.tol-filter-pills button:hover{border-color:#4169e1}
 .tol-deal-row-wrap{position:relative;padding:0 44px}
 .tol-deal-track{display:flex;gap:12px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:0 0 3px}
 .tol-deal-track::-webkit-scrollbar,.tol-fav-track::-webkit-scrollbar{display:none}
