@@ -437,3 +437,299 @@ body:has(.tol-home-v2) .tol-header .mobile-toggle{color:#1a2e58}
 
 /* Keep anchor targets visible below the sticky package jump navigation. */
 .kerala-section,.kerala-pricing-section{scroll-margin-top:66px}
+
+
+/* =========================================================
+   Kerala package page — premium readable typography pass
+   Desktop: clear editorial hierarchy, 15–17px reading text.
+   Mobile: preserve comfortable 14–16px minimums.
+   ========================================================= */
+.kerala-page{
+  font-size:16px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.kerala-page p{font-size:inherit}
+.kerala-breadcrumb{font-size:13px;gap:12px;margin-bottom:36px}
+.kerala-eyebrow{font-size:12px;letter-spacing:2px}
+.kerala-eyebrow-blue{font-size:12px;letter-spacing:1.8px}
+.kerala-hero h1{font-size:clamp(68px,8.5vw,108px);letter-spacing:-4.5px}
+.kerala-hero-subtitle{font-size:clamp(21px,2vw,25px);line-height:1.4}
+.kerala-hero-pills span{font-size:13px;padding:11px 15px}
+.kerala-primary-btn{font-size:14px;padding:15px 24px}
+.kerala-hero-call{font-size:14px}
+.kerala-hero-price{width:290px;padding:24px 26px}
+.kerala-hero-price>span{font-size:11px;letter-spacing:1.2px;line-height:1.5}
+.kerala-hero-price>strong{font-size:34px}
+.kerala-hero-price>strong small{font-size:13px}
+.kerala-hero-price p{font-size:13px;line-height:1.5}
+.kerala-hero-price .kerala-price-note{font-size:11px}
+.kerala-facts{padding:22px 14px}
+.kerala-facts>div{gap:14px;padding:6px 20px}
+.kerala-fact-icon{width:44px;height:44px}
+.kerala-fact-icon svg{width:21px;height:21px}
+.kerala-facts b{font-size:13px;line-height:1.35}
+.kerala-facts small{font-size:11px;line-height:1.5}
+.kerala-jump-nav{gap:12px;padding:12px 5%}
+.kerala-jump-nav button{font-size:13px;padding:10px 15px}
+.kerala-section{padding-top:88px;padding-bottom:88px}
+.kerala-section-heading{max-width:760px;margin-bottom:38px}
+.kerala-section-heading h2{font-size:clamp(38px,4.1vw,54px);line-height:1.12;letter-spacing:-1.8px;margin:14px 0 16px}
+.kerala-section-heading>p{font-size:16px;line-height:1.85;max-width:700px}
+.kerala-route-card{padding:30px 32px 22px}
+.kerala-route-title{margin-bottom:30px}
+.kerala-route-title>span{font-size:12px;letter-spacing:1.5px}
+.kerala-route-title small{font-size:13px}
+.kerala-route-line{gap:18px}
+.kerala-route-stop{gap:8px}
+.kerala-route-dot{width:39px;height:39px;font-size:10px}
+.kerala-route-stop:before{left:37px;top:19px}
+.kerala-route-stop>b{font-size:15px;margin-top:7px}
+.kerala-route-stop>small{font-size:12px;line-height:1.6}
+.kerala-route-stop>em{font-size:11px;padding:5px 9px}
+.kerala-route-footnote{font-size:12px;line-height:1.65;margin-top:24px}
+.kerala-itinerary{padding-top:76px}
+.kerala-day-list{gap:26px}
+.kerala-day-card{grid-template-columns:.9fr 1.1fr;border-radius:20px}
+.kerala-day-image-wrap{min-height:430px}
+.kerala-day-number{font-size:12px;padding:10px 15px}
+.kerala-day-photo-caption{font-size:11px;line-height:1.45;letter-spacing:1px;padding:12px 14px}
+.kerala-day-content{padding:32px 34px}
+.kerala-day-heading{gap:18px;padding-bottom:21px}
+.kerala-day-heading>div>span{font-size:11px;line-height:1.5;letter-spacing:1.1px}
+.kerala-day-heading h3{font-size:clamp(26px,2.2vw,32px);line-height:1.2;letter-spacing:-.8px;margin-top:10px}
+.kerala-day-heading>small{font-size:11px;line-height:1.45;padding:8px 12px}
+.kerala-day-steps{gap:18px;padding:23px 0 18px}
+.kerala-day-step{grid-template-columns:32px 1fr;gap:13px}
+.kerala-step-marker{width:30px;height:30px;border-radius:9px;font-size:10px}
+.kerala-day-step p{font-size:15px;line-height:1.8;color:#53688e}
+.kerala-day-step p b{font-size:14px;line-height:1.45;margin-bottom:4px}
+.kerala-day-stay{font-size:13px;line-height:1.5;padding:13px 15px}
+.kerala-day-stay svg{width:18px;height:18px}
+.kerala-pricing-inner{padding-top:88px;padding-bottom:88px}
+.kerala-rate-grid{gap:18px}
+.kerala-rate-card{padding:27px 27px 23px;border-radius:17px}
+.kerala-rate-card.selected{padding:26px 26px 22px}
+.kerala-rate-card>small{font-size:11px;letter-spacing:1.2px}
+.kerala-rate-card h3{font-size:21px;line-height:1.3;margin:13px 34px 8px 0}
+.kerala-rate-card>p{font-size:13px;line-height:1.55;margin-bottom:22px}
+.kerala-rate-card>div:not(.kerala-rate-select){padding:13px 0}
+.kerala-rate-card>div span{font-size:11px;letter-spacing:.9px}
+.kerala-rate-card>div b{font-size:23px}
+.kerala-rate-card>em{font-size:11px;margin-top:10px}
+.kerala-rate-select{width:26px;height:26px}
+.kerala-price-builder{padding:32px;border-radius:19px}
+.kerala-builder-copy h3{font-size:26px;margin:9px 0}
+.kerala-builder-copy>p{font-size:15px;line-height:1.8;max-width:850px}
+.kerala-builder-fields{gap:16px;margin:26px 0}
+.kerala-builder-fields label{font-size:13px;gap:9px}
+.kerala-builder-fields select{font-size:14px;padding:14px 15px;min-height:48px}
+.kerala-price-total{gap:28px;padding-top:23px}
+.kerala-price-total small{font-size:11px;letter-spacing:1px;line-height:1.5}
+.kerala-price-total b{font-size:27px}
+.kerala-price-total b span{font-size:13px}
+.kerala-price-total strong{font-size:32px}
+.kerala-price-total button{font-size:13px;padding:15px 19px;min-height:48px}
+.kerala-price-disclaimer{font-size:12px;line-height:1.8;margin-top:20px}
+.kerala-inclusions-section{padding-top:88px;padding-bottom:88px}
+.kerala-inclusion-grid{gap:22px}
+.kerala-inclusion-card{padding:30px;border-radius:17px}
+.kerala-inclusion-card h3{font-size:22px;gap:12px;margin-bottom:22px}
+.kerala-inclusion-card h3 svg{width:22px;height:22px}
+.kerala-inclusion-card ul{gap:16px}
+.kerala-inclusion-card li{font-size:15px;line-height:1.8;padding-left:23px}
+.kerala-inclusion-card li:before{width:8px;height:8px;top:9px}
+.kerala-important-note{gap:14px;margin-top:22px;padding:18px 20px}
+.kerala-important-note svg{width:21px;height:21px}
+.kerala-important-note p{font-size:14px;line-height:1.8}
+.kerala-cancellation-inner{padding-top:88px;padding-bottom:88px}
+.kerala-cancellation-table{min-width:760px}
+.kerala-cancellation-table th{padding:18px 20px;font-size:13px;line-height:1.45}
+.kerala-cancellation-table td{padding:19px 20px;font-size:14px;line-height:1.7}
+.kerala-cancellation-note{font-size:13px;line-height:1.8;margin:16px 0 25px}
+.kerala-force-majeure{padding:28px 30px;border-radius:17px}
+.kerala-force-majeure h3{font-size:22px;line-height:1.4;gap:12px;margin-bottom:8px}
+.kerala-force-majeure h3 svg{width:23px;height:23px;flex:none}
+.kerala-force-majeure>span{font-size:12px;line-height:1.5;margin-bottom:22px}
+.kerala-force-majeure>div{margin-top:17px}
+.kerala-force-majeure>div b{font-size:14px;line-height:1.5}
+.kerala-force-majeure>div p{font-size:14px;line-height:1.8;margin-top:6px}
+.kerala-enquiry-section{padding-top:88px;padding-bottom:88px}
+.kerala-enquiry-panel{gap:42px;padding:42px;border-radius:22px}
+.kerala-enquiry-copy h2{font-size:clamp(36px,4vw,48px);line-height:1.15}
+.kerala-enquiry-copy>p{font-size:15px;line-height:1.85;max-width:440px}
+.kerala-direct-contact{gap:14px;margin-top:26px}
+.kerala-direct-contact a{font-size:14px;line-height:1.5}
+.kerala-direct-contact svg{width:19px;height:19px}
+.kerala-enquiry-form{gap:16px;padding:30px;border-radius:17px}
+.kerala-enquiry-form-heading{gap:7px;padding-bottom:15px}
+.kerala-enquiry-form-heading b{font-size:21px;line-height:1.4}
+.kerala-enquiry-form-heading small{font-size:12px;line-height:1.5}
+.kerala-enquiry-form label{font-size:12px;gap:8px}
+.kerala-enquiry-form input,.kerala-enquiry-form select{font-size:14px;min-height:48px;padding:13px 14px;border-radius:8px}
+.kerala-enquiry-two-col{gap:15px}
+.kerala-enquiry-summary{gap:7px;padding:15px 17px;border-radius:10px}
+.kerala-enquiry-summary span{font-size:11px;letter-spacing:.6px}
+.kerala-enquiry-summary b{font-size:20px}
+.kerala-enquiry-summary small{font-size:12px;line-height:1.5}
+.kerala-enquiry-legal{font-size:11px;line-height:1.75}
+.kerala-enquiry-success{padding:40px 15px}
+.kerala-enquiry-success h3{font-size:23px}
+.kerala-enquiry-success p{font-size:14px;line-height:1.7}
+.kerala-last-cta{padding-top:44px;padding-bottom:44px}
+.kerala-last-cta>div>span{font-size:11px;letter-spacing:1.2px;line-height:1.6}
+.kerala-last-cta h2{font-size:36px;line-height:1.2}
+.kerala-last-cta>a{font-size:13px;padding:15px 20px}
+.kerala-section :focus-visible,
+.kerala-jump-nav button:focus-visible,
+.kerala-rate-card:focus-visible,
+.kerala-page a:focus-visible,
+.kerala-page button:focus-visible{outline:3px solid #7294f3;outline-offset:3px}
+
+@media(max-width:1000px){
+  .kerala-day-content{padding:27px}
+  .kerala-day-step p{font-size:14px}
+  .kerala-price-total{gap:20px}
+}
+@media(max-width:760px){
+  .kerala-page{font-size:15px}
+  .kerala-hero{min-height:700px}
+  .kerala-hero-content{padding-top:30px;padding-bottom:245px}
+  .kerala-breadcrumb{font-size:12px;margin-bottom:38px}
+  .kerala-eyebrow,.kerala-eyebrow-blue{font-size:11px}
+  .kerala-hero h1{font-size:72px;letter-spacing:-3.5px}
+  .kerala-hero-subtitle{font-size:20px}
+  .kerala-hero-pills span{font-size:12px;padding:10px 12px}
+  .kerala-primary-btn{font-size:14px;padding:14px 20px}
+  .kerala-hero-call{font-size:14px}
+  .kerala-hero-price{left:6%;right:6%;bottom:22px;padding:20px 21px}
+  .kerala-hero-price>span{font-size:10px}
+  .kerala-hero-price>strong{font-size:30px}
+  .kerala-hero-price>strong small{font-size:12px}
+  .kerala-hero-price p{font-size:13px}
+  .kerala-hero-price .kerala-price-note{font-size:11px}
+  .kerala-facts{padding:14px 8px;row-gap:10px}
+  .kerala-facts>div{gap:9px;padding:7px 10px}
+  .kerala-facts b{font-size:11px}
+  .kerala-facts small{font-size:10px}
+  .kerala-jump-nav{gap:6px;padding:9px 4%}
+  .kerala-jump-nav button{font-size:12px;padding:10px 12px}
+  .kerala-section{width:90%;padding:65px 0}
+  .kerala-section-heading{margin-bottom:27px}
+  .kerala-section-heading h2{font-size:clamp(32px,6vw,42px);line-height:1.15}
+  .kerala-section-heading>p{font-size:15px;line-height:1.8}
+  .kerala-route-card{padding:22px}
+  .kerala-route-title>span{font-size:11px}
+  .kerala-route-title small{font-size:12px}
+  .kerala-route-stop>b{font-size:14px}
+  .kerala-route-stop>small{font-size:12px}
+  .kerala-route-stop>em{font-size:11px}
+  .kerala-route-footnote{font-size:11px}
+  .kerala-day-image-wrap{min-height:280px}
+  .kerala-day-content{padding:23px}
+  .kerala-day-heading h3{font-size:24px}
+  .kerala-day-heading>div>span{font-size:10px}
+  .kerala-day-heading>small{font-size:11px}
+  .kerala-day-step p{font-size:14px;line-height:1.8}
+  .kerala-day-step p b{font-size:13px}
+  .kerala-day-stay{font-size:12px}
+  .kerala-rate-card>small{font-size:10px}
+  .kerala-rate-card h3{font-size:20px}
+  .kerala-rate-card>p{font-size:12px}
+  .kerala-rate-card>div span{font-size:10px}
+  .kerala-rate-card>div b{font-size:22px}
+  .kerala-builder-copy h3{font-size:23px}
+  .kerala-builder-copy>p{font-size:14px}
+  .kerala-builder-fields label{font-size:12px}
+  .kerala-builder-fields select{font-size:14px;min-height:47px}
+  .kerala-price-total small{font-size:10px}
+  .kerala-price-total b{font-size:24px}
+  .kerala-price-total strong{font-size:29px}
+  .kerala-price-total button{font-size:13px}
+  .kerala-price-disclaimer{font-size:11px;line-height:1.75}
+  .kerala-inclusion-card{padding:23px}
+  .kerala-inclusion-card h3{font-size:20px}
+  .kerala-inclusion-card li{font-size:14px;line-height:1.8}
+  .kerala-important-note p{font-size:13px}
+  .kerala-cancellation-table{min-width:700px}
+  .kerala-cancellation-table th{font-size:12px}
+  .kerala-cancellation-table td{font-size:13px}
+  .kerala-cancellation-note{font-size:12px}
+  .kerala-force-majeure{padding:22px}
+  .kerala-force-majeure h3{font-size:19px}
+  .kerala-force-majeure>div b{font-size:13px}
+  .kerala-force-majeure>div p{font-size:13px}
+  .kerala-enquiry-panel{padding:25px;gap:25px}
+  .kerala-enquiry-copy h2{font-size:35px}
+  .kerala-enquiry-copy>p{font-size:14px}
+  .kerala-direct-contact a{font-size:13px}
+  .kerala-enquiry-form{padding:23px}
+  .kerala-enquiry-form-heading b{font-size:19px}
+  .kerala-enquiry-form label{font-size:11px}
+  .kerala-enquiry-form input,.kerala-enquiry-form select{font-size:14px}
+  .kerala-enquiry-summary b{font-size:19px}
+  .kerala-enquiry-legal{font-size:10px}
+  .kerala-last-cta h2{font-size:30px}
+  .kerala-last-cta>a{font-size:12px}
+}
+@media(max-width:520px){
+  .kerala-hero{min-height:700px}
+  .kerala-hero-content{padding-bottom:255px}
+  .kerala-hero h1{font-size:62px}
+  .kerala-hero-subtitle{font-size:18px}
+  .kerala-hero-pills span{font-size:11px}
+  .kerala-hero-price{padding:18px}
+  .kerala-facts b{font-size:10px}
+  .kerala-facts small{font-size:9px}
+  .kerala-section{padding:54px 0}
+  .kerala-section-heading h2{font-size:31px;letter-spacing:-1px}
+  .kerala-section-heading>p{font-size:14px}
+  .kerala-day-image-wrap{min-height:235px}
+  .kerala-day-content{padding:19px}
+  .kerala-day-heading h3{font-size:22px}
+  .kerala-day-step p{font-size:14px}
+  .kerala-day-step p b{font-size:13px}
+  .kerala-rate-card h3{font-size:19px}
+  .kerala-builder-fields{grid-template-columns:1fr}
+  .kerala-builder-fields label:first-child{grid-column:auto}
+  .kerala-price-total b{font-size:22px}
+  .kerala-price-total strong{font-size:27px}
+  .kerala-inclusion-card li{font-size:14px}
+  .kerala-cancellation-table{min-width:680px}
+  .kerala-force-majeure>div p{font-size:13px}
+  .kerala-enquiry-panel{padding:18px}
+  .kerala-enquiry-copy h2{font-size:32px}
+  .kerala-enquiry-copy>p{font-size:14px}
+  .kerala-enquiry-form{padding:18px}
+  .kerala-enquiry-two-col{grid-template-columns:1fr}
+  .kerala-last-cta h2{font-size:27px}
+}
+
+
+/* Match the site chrome to the larger Kerala package-page typography. */
+body:has(.kerala-page) .tol-header .pty-nav a,
+body:has(.kerala-page) .tol-header .pty-nav button{font-size:14px}
+body:has(.kerala-page) .tol-header .head-actions{font-size:14px;gap:22px}
+body:has(.kerala-page) .tol-header .head-actions .text-link{font-size:14px}
+body:has(.kerala-page) .tol-header .head-actions .btn{font-size:13px}
+body:has(.kerala-page) .tol-header .brand{font-size:18px}
+body:has(.kerala-page) .tol-header .brand small{font-size:9px}
+body:has(.kerala-page) .pty-footer .footer-top>div>p{font-size:14px;line-height:1.65}
+body:has(.kerala-page) .pty-footer .footer-links{font-size:14px;gap:58px}
+body:has(.kerala-page) .pty-footer .footer-links a{font-size:13px;line-height:1.55}
+body:has(.kerala-page) .pty-footer .footer-links b{font-size:14px}
+body:has(.kerala-page) .pty-footer .footer-bottom{font-size:12px}
+body:has(.kerala-page) .pty-footer .brand small{font-size:9px}
+@media(max-width:1000px){
+ body:has(.kerala-page) .tol-header .pty-nav a,
+ body:has(.kerala-page) .tol-header .pty-nav button{font-size:13px}
+ body:has(.kerala-page) .pty-footer .footer-links{gap:34px}
+}
+@media(max-width:760px){
+ body:has(.kerala-page) .tol-header .pty-nav a,
+ body:has(.kerala-page) .tol-header .pty-nav button{font-size:14px}
+ body:has(.kerala-page) .pty-footer .footer-links{gap:26px}
+ body:has(.kerala-page) .pty-footer .footer-links a{font-size:13px}
+ body:has(.kerala-page) .pty-footer .footer-bottom{font-size:11px}
+}

@@ -376,7 +376,7 @@ function KeralaPackagePage(){
             <div><small>ESTIMATED PACKAGE TOTAL</small><strong>₹{estimatedTotal.toLocaleString('en-IN')}</strong><small>{travellers} {travellers===1?'traveller':'travellers'} · before any separately payable extras</small></div>
             <button type="button" onClick={()=>scrollTo('kerala-enquiry')}>Enquire with this selection <ArrowRight size={16}/></button>
           </div>
-          <p className="kerala-price-disclaimer">The brochure does not specify season date ranges. Final season classification, availability and quotation must be confirmed by Trip of Life before payment. Entrance fees and optional activities are excluded as listed below.</p>
+          <p className="kerala-price-disclaimer">Calculation shown = selected brochure rate per person × traveller count, before separately payable extras. The brochure does not specify season date ranges, child rates or single-occupancy supplements. Trip of Life must confirm the applicable season, room sharing, availability and final quotation before payment. Entrance fees and optional activities are excluded as listed below.</p>
         </div>
       </div>
     </section>
