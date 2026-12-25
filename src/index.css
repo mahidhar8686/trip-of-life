@@ -182,7 +182,7 @@ body:has(.tol-home-v2) .tol-header .mobile-toggle{color:#1a2e58}
    Kerala 3N / 4D package detail page
    Trip of Life universal-blue visual system
    ========================================================= */
-.kerala-page{background:#f8faff;color:#172d5c;overflow:hidden}
+.kerala-page{background:#f8faff;color:#172d5c;overflow-x:clip}
 .kerala-hero{position:relative;min-height:555px;display:flex;align-items:center;isolation:isolate;background:#122854}
 .kerala-hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 54%;z-index:-2}
 .kerala-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0c1e43ed 0%,#10295fba 48%,#10295f35 100%),linear-gradient(0deg,#091b3b65,transparent 55%)}
@@ -434,3 +434,6 @@ body:has(.tol-home-v2) .tol-header .mobile-toggle{color:#1a2e58}
  .kerala-enquiry-two-col{grid-template-columns:1fr}
  .kerala-last-cta h2{font-size:25px}
 }
+
+/* Keep anchor targets visible below the sticky package jump navigation. */
+.kerala-section,.kerala-pricing-section{scroll-margin-top:66px}
