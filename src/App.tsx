@@ -818,7 +818,6 @@ function DestinationPackagePage({config}:{config:DestinationPackageConfig}){
   const selected=tiers.find(x=>x.name===stay)??tiers[0];const perPerson=Math.round(config.price*selected.multiplier/100)*100;const total=perPerson*travellers;
   const scrollTo=(id:string)=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
   const mail='mailto:contact@tripoflife.in?subject='+encodeURIComponent(config.name+' package enquiry')+'&body='+encodeURIComponent('Destination: '+config.name+'\nName: '+name+'\nEmail: '+email+'\nPhone: '+phone+'\nTravel date: '+(travelDate||'To be decided')+'\nTravellers: '+travellers+'\nStay: '+stay+'\nIndicative price per person: ₹'+perPerson.toLocaleString('en-IN')+'\nEstimated total: ₹'+total.toLocaleString('en-IN')+'\nPlease confirm availability, inclusions and final quotation.');
-  const allPhotos=[...config.galleryLeft,...config.galleryRight];
   return <main className="kerala-page destination-package-page">
     <section className="kerala-showcase destination-showcase" aria-label={config.name+' photo gallery'}>
       {[config.galleryLeft,config.galleryRight].map((column,col)=><div key={col} className={'kerala-gallery-column '+(col===1?'kerala-gallery-column-second':'')}>
