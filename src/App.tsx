@@ -454,30 +454,51 @@ function KeralaPackagePage(){
   ];
   const scrollTo=(id:string)=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
   return <main className="kerala-page">
-    <section className="kerala-hero">
-      <img className="kerala-hero-image" src={photo('photo-1792767556926-d2c4233a8ca0',1800)} alt="Kerala backwaters and traditional houseboat"/>
-      <div className="kerala-hero-shade"/>
-      <div className="kerala-hero-content">
-        <div className="kerala-breadcrumb"><Link to="/">Home</Link><span>/</span><Link to="/destinations">Destinations</Link><span>/</span><b>Kerala</b></div>
-        <span className="kerala-eyebrow">GOD'S OWN COUNTRY</span>
-        <h1>Kerala</h1>
-        <p className="kerala-hero-subtitle">A little mountain air. A little backwater magic.</p>
-        <div className="kerala-hero-pills">
-          <span><CalendarDays size={15}/> 3 Nights / 4 Days</span>
-          <span><Users size={15}/> Family & Bachelor's</span>
-          <span><MapPin size={15}/> Kochi · Munnar · Alleppey</span>
-        </div>
-        <div className="kerala-hero-actions">
-          <button type="button" className="kerala-primary-btn" onClick={()=>scrollTo('kerala-pricing')}>Choose your stay <ArrowRight size={16}/></button>
-          <a href="tel:+919964899995" className="kerala-hero-call"><Phone size={16}/> +91 99648 99995</a>
-        </div>
+    <section className="kerala-showcase" aria-label="Kerala destination gallery">
+      <div className="kerala-gallery-column">
+        {[
+          ['photo-1792767556926-d2c4233a8ca0','Kerala backwater houseboat'],
+          ['photo-1720250581812-b6bbf0c05cd2','Alleppey traditional houseboat'],
+          ['photo-1789930721074-cc959c7ddff3','Munnar tea gardens'],
+          ['photo-1713717857196-4fc8abfcc1a5','Athirappilly waterfalls'],
+          ['photo-1723913094952-ebc958fa0fc2','Fort Kochi waterfront']
+        ].map(([id,alt],index)=><img key={id} src={photo(id,1200)} alt={alt} className="kerala-gallery-slide" style={{'--slide-index':index} as React.CSSProperties}/>)}
       </div>
-      <div className="kerala-hero-price">
-        <span>PACKAGE STARTING FROM</span>
-        <strong>₹12,000 <small>/ person</small></strong>
-        <p>3 Star Premium · Off Season</p>
-        <span className="kerala-price-note">Seasonal rates and stay options below</span>
+      <div className="kerala-gallery-column kerala-gallery-column-second">
+        {[
+          ['photo-1500375592092-40eb2168fd21','Kerala tropical coastline'],
+          ['photo-1518509562904-e7ef99cdcc86','Kerala palm-lined backwaters'],
+          ['photo-1512343879784-a960bf40e7f2','Kerala beach scenery'],
+          ['photo-1593693411515-c20261bcad6e','Kerala green landscape'],
+          ['photo-1602216056096-3b40cc0c9944','Kerala backwater scenery']
+        ].map(([id,alt],index)=><img key={id} src={photo(id,1200)} alt={alt} className="kerala-gallery-slide" style={{'--slide-index':index} as React.CSSProperties}/>)}
       </div>
+      <div className="kerala-showcase-nav">
+        <Link to="/" className="kerala-showcase-brand">trip<span>of</span>life</Link>
+        <div className="kerala-breadcrumb"><Link to="/">Home</Link><span>/</span><Link to="/destinations">Explore destinations</Link><span>/</span><b>Kerala</b></div>
+        <Link to="/contact?destination=Kerala" className="kerala-showcase-contact">Talk to a travel expert <ArrowUpRight size={15}/></Link>
+      </div>
+    </section>
+    <section className="kerala-campaign-panel">
+      <div className="kerala-campaign-inner">
+        <span className="kerala-campaign-kicker">TRIP OF LIFE · GOD'S OWN COUNTRY</span>
+        <h1>3 NIGHTS TO ALAPPUZHA AND KOCHI</h1>
+        <p>Here's our take — customise it your way and make it a <b>Sooper Hit holiday.</b></p>
+        <button type="button" className="kerala-customise-btn" onClick={()=>scrollTo('kerala-pricing')}>Customise it the way you want <ArrowRight size={16}/></button>
+        <div className="kerala-campaign-mascot" aria-hidden="true">✦</div>
+      </div>
+      <div className="kerala-hashtag-wave"><span>#SooperHitHolidays</span><span>#SooperHitHolidays</span><span>#SooperHitHolidays</span><span>#SooperHitHolidays</span></div>
+    </section>
+    <section className="kerala-why-choose">
+      <span className="kerala-eyebrow-blue">THE TRIP OF LIFE DIFFERENCE</span>
+      <h2>WHY CHOOSE TRIP OF LIFE?</h2>
+      <div className="kerala-why-grid">
+        <div><b>100%</b><span>Customised trips</span></div>
+        <div><b>24/7</b><span>Travel assistance</span></div>
+        <div><b>LOCAL</b><span>Curated experiences</span></div>
+        <div><b>CARE</b><span>Thoughtful planning</span></div>
+      </div>
+      <p>Every detail shaped around your people, pace and kind of holiday.</p>
     </section>
 
     <section className="kerala-facts">
