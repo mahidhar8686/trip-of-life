@@ -1324,3 +1324,87 @@ body:has(.kerala-page) .pty-footer .brand small{font-size:9px}
   .kerala-gallery-slide{animation:none;opacity:0}
   .kerala-gallery-slide:first-child{opacity:1}
 }
+
+
+/* Kerala visual refinement — align every campaign element to Trip of Life Universal Blue */
+body:has(.kerala-page) .tol-header{
+  position:absolute;top:0;left:0;right:0;z-index:30;
+  height:78px;background:linear-gradient(180deg,rgba(8,28,69,.68),rgba(8,28,69,.16));
+  border-bottom:1px solid rgba(255,255,255,.2);box-shadow:none;
+  backdrop-filter:blur(8px);
+}
+body:has(.kerala-page) .tol-header .brand,
+body:has(.kerala-page) .tol-header .brand small,
+body:has(.kerala-page) .tol-header .pty-nav a,
+body:has(.kerala-page) .tol-header .pty-nav button,
+body:has(.kerala-page) .tol-header .head-actions .text-link,
+body:has(.kerala-page) .tol-header .mobile-toggle{color:#fff}
+body:has(.kerala-page) .tol-header .brand small{opacity:.82}
+body:has(.kerala-page) .tol-header .pty-nav a:hover,
+body:has(.kerala-page) .tol-header .pty-nav button:hover,
+body:has(.kerala-page) .tol-header .head-actions .text-link:hover{color:#cbdcff}
+body:has(.kerala-page) .tol-header .head-actions .btn{
+  background:#4169e1;border:1px solid rgba(255,255,255,.55);border-radius:28px;color:#fff;
+}
+body:has(.kerala-page) .tol-header .pty-logo{background:#fff;color:#244baf}
+body:has(.kerala-page) .tol-header .pty-logo span{color:#4169e1}
+body:has(.kerala-page) .tol-header .pty-mega{background:#fff;color:#172d5c}
+.kerala-showcase{height:min(680px,62vw);min-height:470px}
+.kerala-showcase:after{
+  background:linear-gradient(180deg,rgba(7,25,63,.34) 0%,transparent 30%,transparent 74%,rgba(7,25,63,.24) 100%);
+}
+.kerala-gallery-column+.kerala-gallery-column{border-left:4px solid #fff}
+.kerala-campaign-panel{
+  position:relative;z-index:2;width:100%;margin:-1px auto 0;padding:58px 5% 0;
+  overflow:hidden;text-align:center;color:#fff;
+  background:linear-gradient(135deg,#142f70 0%,#244baf 52%,#4169e1 100%);
+  border-radius:0 0 50% 50% / 0 0 9% 9%;
+  box-shadow:0 18px 45px rgba(17,47,112,.14);
+}
+.kerala-campaign-panel:before{
+  content:"";position:absolute;inset:15px 16px 52px;border:1px dashed rgba(210,225,255,.7);
+  border-radius:28px 28px 48% 48% / 25px 25px 12% 12%;pointer-events:none;
+}
+.kerala-campaign-inner{width:min(1040px,92%);padding:0 0 46px}
+.kerala-campaign-kicker{color:#dce7ff;font-size:11px;letter-spacing:2.4px}
+.kerala-campaign-inner h1{
+  max-width:920px;margin:20px auto 14px;color:#fff;
+  font:900 clamp(30px,3.5vw,50px)/1.12 Manrope,sans-serif;letter-spacing:-1.5px;
+}
+.kerala-campaign-inner p{color:#eaf0ff;font-size:15px;line-height:1.75}
+.kerala-customise-btn{
+  margin-top:25px;padding:13px 23px;border:1px solid rgba(255,255,255,.72);border-radius:28px;
+  background:#fff;color:#244baf;font:800 13px Manrope,sans-serif;
+  box-shadow:0 9px 25px rgba(5,20,58,.2);transition:transform .2s,box-shadow .2s;
+}
+.kerala-customise-btn:hover{transform:translateY(-2px);background:#edf3ff;color:#17377f}
+.kerala-campaign-mascot{color:#dce7ff;text-shadow:0 5px 15px rgba(3,18,55,.28)}
+.kerala-hashtag-wave{
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:space-around;gap:34px;
+  width:100%;margin:0;padding:17px 2% 29px;
+  background:transparent;border-top:1px dashed rgba(220,231,255,.55);
+  transform:none;box-shadow:none;white-space:nowrap;overflow:hidden;
+}
+.kerala-hashtag-wave span{color:#fff;font:600 clamp(14px,1.7vw,21px) Manrope,sans-serif;letter-spacing:.1px}
+.kerala-why-choose{padding-top:72px}
+.kerala-why-choose h2{color:#172d5c;font:900 clamp(24px,2.7vw,32px)/1.15 Manrope,sans-serif;letter-spacing:-.8px}
+.kerala-why-grid b{color:#4169e1}
+.kerala-why-grid span{color:#526487}
+.kerala-why-grid>div{border-color:#dce6fb}
+.kerala-why-choose>p{color:#71809a}
+@media(max-width:760px){
+  body:has(.kerala-page) .tol-header{height:72px;padding:0 5%}
+  body:has(.kerala-page) .tol-header .pty-nav{top:72px;background:#fff}
+  body:has(.kerala-page) .tol-header .pty-nav a,
+  body:has(.kerala-page) .tol-header .pty-nav button{color:#172d5c}
+  .kerala-showcase{height:72vw;min-height:320px;max-height:460px}
+  .kerala-campaign-panel{padding:43px 5% 0;border-radius:0 0 50% 50% / 0 0 6% 6%}
+  .kerala-campaign-panel:before{inset:11px 9px 40px;border-radius:20px 20px 48% 48% / 20px 20px 10% 10%}
+  .kerala-campaign-inner{width:94%;padding-bottom:34px}
+  .kerala-campaign-inner h1{font-size:clamp(24px,6vw,35px);line-height:1.14;letter-spacing:-.7px;margin:15px auto 10px}
+  .kerala-campaign-inner p{font-size:12px;max-width:440px}
+  .kerala-customise-btn{font-size:11px;margin-top:18px}
+  .kerala-hashtag-wave{gap:24px;padding:13px 2% 24px}
+  .kerala-hashtag-wave span{font-size:13px}
+  .kerala-why-choose{padding:55px 0 18px}
+}
