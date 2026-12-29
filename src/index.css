@@ -1467,3 +1467,45 @@ body:has(.kerala-page) .tol-header .pty-mega{background:#fff;color:#172d5c}
 @media(prefers-reduced-motion:reduce){
   .kerala-hashtag-track{animation:none}
 }
+
+
+/* Continuous hashtag marquee: duplicated tracks loop with no visible gap */
+.kerala-hashtag-wave{position:absolute!important;left:0;right:0;bottom:0;height:68px!important;padding:0!important;display:flex!important;align-items:center!important;overflow:hidden!important;border:0!important;background:transparent!important;transform:none!important;box-shadow:none!important}
+.kerala-hashtag-track,.destination-hashtag-track{display:flex;align-items:center;width:max-content;flex:none;animation:tolSeamlessMarquee 34s linear infinite;will-change:transform}
+.kerala-hashtag-group,.destination-hashtag-group{display:flex;align-items:center;gap:44px;padding:0 22px;flex:none}
+.kerala-hashtag-group span,.destination-hashtag-group span{display:inline-flex;align-items:center;min-height:42px;padding:4px 0;color:#fff;font:800 clamp(17px,1.7vw,22px)/1.2 Manrope,sans-serif;letter-spacing:.25px;white-space:nowrap}
+@keyframes tolSeamlessMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.kerala-campaign-panel{padding-bottom:78px!important;overflow:hidden!important}
+.kerala-campaign-inner{padding-bottom:18px!important}
+.kerala-campaign-panel:before{inset:15px 16px 75px!important;border-radius:28px 28px 48% 48% / 25px 25px 12% 12%!important}
+.kerala-hashtag-track{height:100%}
+.kerala-hashtag-group{height:100%}
+.destination-package-page .kerala-campaign-panel{padding-bottom:78px!important}
+.destination-package-page .kerala-campaign-inner{padding-bottom:18px!important}
+.destination-package-page .kerala-campaign-panel:before{inset:15px 16px 75px!important}
+.destination-gallery-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:keralaGalleryFade 25s infinite;animation-delay:calc(var(--slide-index)*5s);transform:scale(1.015);will-change:opacity}
+.destination-gallery-slide:nth-child(2n){animation-duration:25s}
+.destination-package-page .kerala-gallery-column-second .destination-gallery-slide{animation-delay:calc((var(--slide-index)*5s) + 2.5s)}
+.destination-attraction-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:32px 0}
+.destination-attraction-grid>div{display:flex;align-items:center;gap:14px;padding:17px 18px;background:#f1f5ff;border:1px solid #dce6fb;border-radius:14px;color:#203c7b}
+.destination-attraction-grid span{font:800 12px Manrope;color:#4169e1}
+.destination-attraction-grid b{font-size:14px}
+.destination-day-summary{margin:12px 0 16px;color:#526487;font-size:14px;line-height:1.7}
+.destination-terms-card{padding:25px 28px;border:1px solid #dce6fb;border-radius:16px;background:#f6f8ff;color:#20345f}
+.destination-terms-card b{font:800 17px Manrope}
+.destination-terms-card p{margin:10px 0 0;color:#647392;font-size:14px;line-height:1.8}
+@media(max-width:760px){
+  .kerala-hashtag-wave{height:56px!important}
+  .kerala-hashtag-group,.destination-hashtag-group{gap:28px;padding:0 14px}
+  .kerala-hashtag-group span,.destination-hashtag-group span{font-size:16px;min-height:38px}
+  .kerala-campaign-panel{padding-bottom:65px!important}
+  .kerala-campaign-panel:before{inset:11px 9px 62px!important}
+  .kerala-campaign-inner{padding-bottom:8px!important}
+  .destination-attraction-grid{grid-template-columns:repeat(2,1fr);gap:9px;margin:22px 0}
+  .destination-attraction-grid>div{padding:13px 11px;gap:9px}
+  .destination-attraction-grid b{font-size:12px}
+  .destination-day-summary{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .kerala-hashtag-track,.destination-hashtag-track{animation:none}
+}
