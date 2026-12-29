@@ -1408,3 +1408,62 @@ body:has(.kerala-page) .tol-header .pty-mega{background:#fff;color:#172d5c}
   .kerala-hashtag-wave span{font-size:13px}
   .kerala-why-choose{padding:55px 0 18px}
 }
+
+
+/* Kerala campaign: keep the #Kerala marquee inside the curved blue banner */
+.kerala-campaign-panel{
+  padding-bottom:0;
+  border-radius:0 0 50% 50% / 0 0 9% 9%;
+}
+.kerala-campaign-inner{padding-bottom:92px}
+.kerala-hashtag-wave{
+  position:absolute;left:0;right:0;bottom:0;height:62px;
+  display:flex;align-items:center;justify-content:flex-start;
+  width:100%;margin:0;padding:0 0 8px;overflow:hidden;
+  border:0;background:transparent;transform:none;box-shadow:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);
+}
+.kerala-hashtag-track{
+  display:flex;align-items:center;gap:48px;width:max-content;flex:none;
+  animation:kerala-hashtag-scroll 25s linear infinite;
+  will-change:transform;
+}
+.kerala-hashtag-track span{
+  flex:none;color:#fff;font:800 clamp(17px,1.8vw,23px)/1 Manrope,sans-serif;
+  letter-spacing:.4px;white-space:nowrap;text-shadow:0 2px 12px rgba(5,20,58,.18);
+}
+@keyframes kerala-hashtag-scroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+.kerala-why-choose{padding-top:78px}
+.kerala-why-choose h2{font-size:clamp(28px,3vw,36px);line-height:1.18}
+.kerala-why-choose .kerala-eyebrow-blue{font-size:13px;letter-spacing:2px}
+.kerala-why-grid{gap:18px}
+.kerala-why-grid>div{gap:8px;padding:14px 16px}
+.kerala-why-grid b{font-size:clamp(28px,3vw,36px);line-height:1.1}
+.kerala-why-grid span{font-size:clamp(14px,1.25vw,16px);line-height:1.45;font-weight:700}
+.kerala-why-choose>p{font-size:14px;line-height:1.7}
+.kerala-facts>div>span:last-child b{font-size:15px;line-height:1.35}
+.kerala-facts>div>span:last-child small{font-size:13px;line-height:1.5}
+@media(max-width:760px){
+  .kerala-campaign-panel{padding-bottom:0;border-radius:0 0 50% 50% / 0 0 6% 6%}
+  .kerala-campaign-inner{padding-bottom:78px}
+  .kerala-hashtag-wave{height:52px;padding-bottom:6px}
+  .kerala-hashtag-track{gap:30px;animation-duration:20s}
+  .kerala-hashtag-track span{font-size:16px}
+  .kerala-why-choose{padding:59px 0 22px}
+  .kerala-why-choose h2{font-size:27px}
+  .kerala-why-choose .kerala-eyebrow-blue{font-size:11px}
+  .kerala-why-grid{gap:12px 8px}
+  .kerala-why-grid>div{padding:12px 8px;gap:7px}
+  .kerala-why-grid b{font-size:29px}
+  .kerala-why-grid span{font-size:14px;line-height:1.4}
+  .kerala-why-choose>p{font-size:13px;line-height:1.6}
+  .kerala-facts>div>span:last-child b{font-size:14px}
+  .kerala-facts>div>span:last-child small{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .kerala-hashtag-track{animation:none}
+}
