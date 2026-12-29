@@ -482,7 +482,11 @@ function KeralaPackagePage(){
         <button type="button" className="kerala-customise-btn" onClick={()=>scrollTo('kerala-pricing')}>Customise it the way you want <ArrowRight size={16}/></button>
         <div className="kerala-campaign-mascot" aria-hidden="true">✦</div>
       </div>
-      <div className="kerala-hashtag-wave"><span>#SooperHitHolidays</span><span>#SooperHitHolidays</span><span>#SooperHitHolidays</span><span>#SooperHitHolidays</span></div>
+      <div className="kerala-hashtag-wave" aria-label="Kerala">
+        <div className="kerala-hashtag-track">
+          {Array.from({length:8},(_,index)=><span key={index}>#Kerala</span>)}
+        </div>
+      </div>
     </section>
     <section className="kerala-why-choose">
       <span className="kerala-eyebrow-blue">THE TRIP OF LIFE DIFFERENCE</span>
