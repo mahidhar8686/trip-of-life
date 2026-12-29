@@ -473,11 +473,6 @@ function KeralaPackagePage(){
           ['photo-1602216056096-3b40cc0c9944','Kerala backwater scenery']
         ].map(([id,alt],index)=><img key={id} src={photo(id,1200)} alt={alt} className="kerala-gallery-slide" style={{'--slide-index':index} as React.CSSProperties}/>)}
       </div>
-      <div className="kerala-showcase-nav">
-        <Link to="/" className="kerala-showcase-brand">trip<span>of</span>life</Link>
-        <div className="kerala-breadcrumb"><Link to="/">Home</Link><span>/</span><Link to="/destinations">Explore destinations</Link><span>/</span><b>Kerala</b></div>
-        <Link to="/contact?destination=Kerala" className="kerala-showcase-contact">Talk to a travel expert <ArrowUpRight size={15}/></Link>
-      </div>
     </section>
     <section className="kerala-campaign-panel">
       <div className="kerala-campaign-inner">
