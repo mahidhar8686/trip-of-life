@@ -38,7 +38,7 @@ function SearchBar(){
   const suggestions=destinations.filter(d=>(d.name+' '+d.country).toLowerCase().includes(where.toLowerCase())).slice(0,5);
   const monthLabel=month.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
   const dateLabel=selectedDate?selectedDate.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'Select travel date';
-  const toISO=(year,monthIndex,day)=>year+'-'+String(monthIndex+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+  const toISO=(year:number,monthIndex:number,day:number)=>year+'-'+String(monthIndex+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
   return <form className="search-panel pty-search" onSubmit={e=>{e.preventDefault();location.href='/explore?destination='+encodeURIComponent(where)+'&when='+encodeURIComponent(when)+'&people='+encodeURIComponent(people)}}>
     <label><MapPin/><span><small>DESTINATION</small><input list="tol-destinations" value={where} onChange={e=>setWhere(e.target.value)} placeholder="Where do you want to go?"/><datalist id="tol-destinations">{suggestions.map(d=><option key={d.slug} value={d.name}/>)}</datalist></span></label>
     <div className="pty-search-date-field">
