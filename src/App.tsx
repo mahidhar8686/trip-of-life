@@ -81,8 +81,8 @@ function Home(){
     <section className="tol-hero">
       <div className="tol-hero-inner">
         <div className="tol-hero-heading">
-          <h1>SOOPER HIT HOLIDAYS<br/>PLANNED BY <em>humans</em> <span aria-hidden="true">✦</span></h1>
-          <p>Thoughtfully planned journeys. More moments that matter.</p>
+          <h1>EVERY JOURNEY,<br/><em>A BEAUTIFUL STORY.</em> <span aria-hidden="true">✦</span></h1>
+          <p>Thoughtfully planned journeys. Moments you’ll cherish forever.</p>
         </div>
         <form className="tol-search" onSubmit={e=>{e.preventDefault();window.location.href='/explore?destination='+encodeURIComponent(search);}}>
           <Search size={17}/>
