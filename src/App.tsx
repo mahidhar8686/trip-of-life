@@ -15,7 +15,7 @@ const destinations:Destination[]=[
 {slug:'japan',name:'Japan',country:'Japan',days:'7 nights / 8 days',price:139000,tag:'Culture & colour',image:'photo-1493976040374-85c8e12f0c0e',blurb:'Ancient streets, beautiful gardens, bold flavours and modern city energy.'},
 {slug:'italy',name:'Italy',country:'Europe',days:'6 nights / 7 days',price:118000,tag:'Romantic escape',image:'photo-1533105079780-92b9be482077',blurb:'Coastal villages, long lunches and timeless Italian art and architecture.'},
 {slug:'singapore',name:'Singapore',country:'Singapore',days:'3 nights / 4 days',price:42900,tag:'Quick getaway',image:'photo-1525625293386-3f8f99389edd',blurb:'A compact city break with gardens, waterfronts and incredible food.'},
-{slug:'srilanka',name:'Sri Lanka',country:'Sri Lanka',days:'5 nights / 6 days',price:39900,tag:'Nature escape',image:'photo-1588598198321-9735fd5f5b7b',blurb:'Tea country, wildlife, surf beaches and warm island hospitality.'},
+{slug:'srilanka',name:'Sri Lanka',country:'Sri Lanka',days:'5 nights / 6 days',price:39900,tag:'Nature escape',image:'photo-1705365291453-7962869cae67',blurb:'Tea country, wildlife, surf beaches and warm island hospitality.'},
 {slug:'greece',name:'Greece',country:'Europe',days:'6 nights / 7 days',price:132000,tag:'Summer favourite',image:'photo-1533105079780-92b9be482077',blurb:'Whitewashed villages, blue horizons and delicious Mediterranean days.'},
 {slug:'mauritius',name:'Mauritius',country:'Mauritius',days:'5 nights / 6 days',price:89900,tag:'Beach & beyond',image:'photo-1519046904884-53103b34b206',blurb:'Beautiful beaches, lush interiors and a relaxed island rhythm.'},
 {slug:'kerala',name:'Kerala',country:'India',days:'Custom itinerary',price:null,tag:'Backwater & hill escapes',image:'photo-1792767556926-d2c4233a8ca0',blurb:'Palm-lined backwaters, quiet houseboat journeys and misty green hill country.'},
@@ -44,7 +44,7 @@ function SearchBar(){
     <div className="pty-search-date-field">
       <CalendarDays className="pty-search-date-icon"/>
       <div className="pty-search-date-content"><small>TRAVEL DATES</small>
-        <button type="button" className={'pty-date-trigger '+(when?'is-selected':'')} onClick={()=>setCalendarOpen(open=>!open)} aria-haspopup="dialog" aria-expanded={calendarOpen}>{dateLabel}<CalendarDays size={18}/></button>
+        <button type="button" className={'pty-date-trigger '+(when?'is-selected':'')} onClick={()=>setCalendarOpen(open=>!open)} aria-haspopup="dialog" aria-expanded={calendarOpen}>{dateLabel}</button>
         {calendarOpen&&<div className="pty-calendar-popover" role="dialog" aria-label="Choose travel date">
           <div className="pty-calendar-head"><button type="button" onClick={()=>setMonth(new Date(month.getFullYear(),month.getMonth()-1,1))} aria-label="Previous month">‹</button><strong>{monthLabel}</strong><button type="button" onClick={()=>setMonth(new Date(month.getFullYear(),month.getMonth()+1,1))} aria-label="Next month">›</button></div>
           <div className="pty-calendar-grid pty-calendar-weekdays">{['Su','Mo','Tu','We','Th','Fr','Sa'].map(day=><span key={day}>{day}</span>)}</div>
