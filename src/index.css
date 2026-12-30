@@ -1509,3 +1509,103 @@ body:has(.kerala-page) .tol-header .pty-mega{background:#fff;color:#172d5c}
 @media(prefers-reduced-motion:reduce){
   .kerala-hashtag-track,.destination-hashtag-track{animation:none}
 }
+
+
+/* Site-wide readability and form system refresh — Trip of Life */
+:root{
+  --tol-font-body:16px;
+  --tol-font-small:13px;
+  --tol-control-height:54px;
+  --tol-control-radius:10px;
+  --tol-space-form:20px;
+}
+html{font-size:16px}
+body{font-size:16px;line-height:1.65;color:#1b2d52}
+p{line-height:1.7}
+main p{font-size:15px}
+h1,h2,h3,h4,h5,h6{font-family:Manrope,'DM Sans',sans-serif;line-height:1.2}
+h1{font-size:clamp(38px,5vw,68px);font-weight:700;letter-spacing:-1.8px}
+h2{font-size:clamp(30px,3.7vw,48px);font-weight:700;letter-spacing:-1.1px}
+h3{font-size:clamp(21px,2.2vw,28px);font-weight:700;letter-spacing:-.35px}
+h4{font-size:clamp(18px,1.65vw,22px);font-weight:700}
+h5{font-size:17px;font-weight:700}
+h6{font-size:15px;font-weight:700;letter-spacing:.01em}
+button,input,select,textarea{font-size:16px}
+.btn,.kerala-customise-btn,.kerala-primary-btn{font-size:14px;min-height:48px}
+.eyebrow,.pty-eyebrow,.kerala-eyebrow-blue{font-size:12px;line-height:1.5;letter-spacing:1.6px}
+.section p,.inner-hero p,.pty-section p,.pty-about-copy p,.pty-detail-content p,
+.pty-contact p,.story-copy p,.experience-copy p{font-size:15px;line-height:1.75}
+.contact-form,.kerala-enquiry-form{gap:20px}
+.contact-form{padding:clamp(24px,3vw,42px);border-radius:14px}
+.contact-form label,.kerala-enquiry-form label,.editor-panel label{
+  display:grid;gap:9px;font-size:14px;line-height:1.45;font-weight:700;color:#344b78;
+}
+.contact-form input,.contact-form textarea,.contact-form select,
+.kerala-enquiry-form input,.kerala-enquiry-form textarea,.kerala-enquiry-form select,
+.editor-panel input,.editor-panel textarea,.editor-panel select{
+  width:100%;min-height:var(--tol-control-height);padding:14px 16px;
+  border:1px solid #cbd8f1;border-radius:var(--tol-control-radius);
+  background:#fbfcff;color:#1b2d52;font:500 16px/1.45 'DM Sans',sans-serif;
+  outline:none;transition:border-color .18s,box-shadow .18s,background .18s;
+}
+.contact-form textarea,.kerala-enquiry-form textarea,.editor-panel textarea{min-height:136px;resize:vertical}
+.contact-form input::placeholder,.contact-form textarea::placeholder,
+.kerala-enquiry-form input::placeholder,.kerala-enquiry-form textarea::placeholder{
+  color:#8492ad;opacity:1;font-size:15px;
+}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus,
+.kerala-enquiry-form input:focus,.kerala-enquiry-form textarea:focus,.kerala-enquiry-form select:focus,
+.editor-panel input:focus,.editor-panel textarea:focus,.editor-panel select:focus{
+  border-color:#4169e1;background:#fff;box-shadow:0 0 0 4px rgba(65,105,225,.12);
+}
+.contact-form .btn,.kerala-enquiry-form .kerala-primary-btn{min-height:54px;padding:15px 24px;border-radius:10px;font-size:15px}
+.kerala-enquiry-panel{gap:clamp(28px,5vw,72px)}
+.kerala-enquiry-form{padding:clamp(24px,3.2vw,42px);border:1px solid #d8e2f5;border-radius:18px;box-shadow:0 18px 55px rgba(25,55,120,.09)}
+.kerala-enquiry-form-heading b{font-size:22px;line-height:1.3}
+.kerala-enquiry-form-heading small,.kerala-enquiry-legal{font-size:13px;line-height:1.55}
+.kerala-enquiry-two-col{gap:16px}
+.kerala-enquiry-summary{padding:17px 18px;border-radius:12px;font-size:14px}
+.kerala-enquiry-summary b{font-size:17px}
+.kerala-enquiry-summary small{font-size:13px}
+.contact-grid h2{font-size:clamp(34px,4vw,48px);line-height:1.15}
+.contact-grid p{font-size:15px;line-height:1.75}
+.pty-form-note{font-size:13px;line-height:1.6}
+.search-panel label small,.pty-search label small{font-size:11px;letter-spacing:1.1px}
+.search-panel input,.search-panel select,.pty-search input,.pty-search select{font-size:15px;min-height:38px}
+.tol-search input{font-size:16px;min-height:44px}
+.kerala-builder-fields label{font-size:14px;gap:9px}
+.kerala-builder-fields select{min-height:52px;padding:12px 14px;font-size:15px;border-radius:10px}
+.kerala-rate-card h3{font-size:23px}
+.kerala-rate-card p,.kerala-price-disclaimer,.kerala-important-note p,.destination-terms-card p{font-size:14px;line-height:1.7}
+.kerala-day-content p,.kerala-day-step p,.kerala-inclusion-card li{font-size:15px;line-height:1.7}
+.kerala-section-heading h2{font-size:clamp(34px,4.3vw,54px);line-height:1.14}
+.kerala-section-heading>p{font-size:16px;line-height:1.75}
+.kerala-jump-nav button{font-size:14px;padding:12px 16px}
+.pty-card-bottom h3,.pty-destination-card h3{font-size:clamp(22px,2.2vw,29px)}
+.pty-card-bottom p,.pty-destination-card p{font-size:14px;line-height:1.65}
+.pty-footer-column>a,.pty-footer-brand>p{font-size:14px;line-height:1.65}
+@media(max-width:760px){
+  body{font-size:16px}
+  main p{font-size:15px;line-height:1.7}
+  h1{font-size:clamp(34px,9vw,48px);letter-spacing:-1.1px}
+  h2{font-size:clamp(28px,7vw,38px);letter-spacing:-.7px}
+  h3{font-size:22px}
+  h4{font-size:19px}
+  .contact-form,.kerala-enquiry-form{padding:22px;gap:17px}
+  .contact-form label,.kerala-enquiry-form label{font-size:14px}
+  .contact-form input,.contact-form textarea,.contact-form select,
+  .kerala-enquiry-form input,.kerala-enquiry-form textarea,.kerala-enquiry-form select{
+    min-height:52px;font-size:16px;padding:13px 14px
+  }
+  .contact-form textarea,.kerala-enquiry-form textarea{min-height:128px}
+  .kerala-enquiry-two-col{grid-template-columns:1fr;gap:15px}
+  .kerala-enquiry-form-heading b{font-size:20px}
+  .kerala-section-heading h2{font-size:clamp(31px,8vw,42px)}
+  .kerala-section-heading>p{font-size:15px}
+  .kerala-jump-nav button{font-size:13px;padding:10px 13px}
+}
+@media(max-width:520px){
+  .contact-form,.kerala-enquiry-form{padding:18px;border-radius:13px}
+  .contact-form .btn,.kerala-enquiry-form .kerala-primary-btn{width:100%;justify-content:center}
+  .kerala-builder-fields{grid-template-columns:1fr}
+}
