@@ -1707,3 +1707,37 @@ input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.85
  .pty-explore-shortcuts>span{width:100%;margin-bottom:4px}
  .pty-footer-contact-list b{font-size:15px}
 }
+
+
+/* Explore search: reliable custom date-picker popover */
+.pty-search-date-field{position:relative;display:flex;align-items:center;gap:13px;padding:5px 18px;border-right:1px solid var(--pty-line);min-width:0;color:var(--pty-teal);z-index:8}
+.pty-search-date-icon{width:19px;height:19px;flex:none}
+.pty-search-date-content{display:grid;gap:5px;min-width:0;flex:1}
+.pty-search-date-content>small{font-size:9px;letter-spacing:1.4px;font-weight:700;color:#71838a}
+.pty-date-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;padding:0;border:0;background:transparent;color:#71809a;text-align:left;font:500 14px Manrope;cursor:pointer;white-space:nowrap}
+.pty-date-trigger.is-selected{color:#1a356c;font-weight:700}
+.pty-date-trigger>svg{flex:none;color:#4169e1}
+.pty-calendar-popover{position:absolute;top:calc(100% + 18px);left:0;width:310px;padding:17px;background:#fff;border:1px solid #dce5f6;border-radius:14px;box-shadow:0 20px 55px rgba(20,43,91,.2);z-index:1000;color:#1b2d52}
+.pty-calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.pty-calendar-head strong{font-size:15px;font-weight:800}
+.pty-calendar-head button{width:34px;height:34px;border:1px solid #e2e9f6;border-radius:9px;background:#f7f9ff;color:#1b376e;font-size:24px;line-height:1;cursor:pointer}
+.pty-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.pty-calendar-weekdays{margin-bottom:7px}
+.pty-calendar-weekdays span{font-size:11px;font-weight:800;color:#8090ad;padding:7px 0}
+.pty-calendar-grid>button{height:34px;border:0;border-radius:8px;background:transparent;color:#263b66;font-size:13px;font-weight:600;cursor:pointer}
+.pty-calendar-grid>button:hover:not(:disabled){background:#edf3ff;color:#2857bd}
+.pty-calendar-grid>button:disabled{color:#c5ccda;cursor:not-allowed}
+.pty-calendar-grid>button.today{outline:1px solid #4169e1;color:#2857bd}
+.pty-calendar-grid>button.selected{background:#315fc5;color:#fff}
+.pty-calendar-empty{height:34px}
+.pty-calendar-foot{display:flex;justify-content:space-between;border-top:1px solid #edf1f8;margin-top:12px;padding-top:12px}
+.pty-calendar-foot button{border:0;background:transparent;color:#315fc5;font-size:12px;font-weight:800;cursor:pointer}
+.pty-explore-search-wrap .pty-search-date-field{min-height:50px}
+@media(max-width:900px){
+ .pty-search-date-field{padding:8px;border:0;min-height:48px}
+ .pty-calendar-popover{left:0;top:calc(100% + 8px);width:min(310px,calc(100vw - 48px))}
+}
+@media(max-width:520px){
+ .pty-search-date-field{width:100%}
+ .pty-calendar-popover{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(330px,calc(100vw - 32px));}
+}
