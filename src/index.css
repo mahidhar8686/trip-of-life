@@ -1619,3 +1619,14 @@ button,input,select,textarea{font-size:16px}
 .brand-light .tol-wordmark b{color:#dce7ff}
 .brand-light .tol-wordmark small{color:#a9b8d4}
 @media(max-width:520px){.tol-wordmark{font-size:19px}.tol-wordmark small{font-size:7px;letter-spacing:1.25px}}
+
+
+/* Favourites section — give the intro copy clear breathing room before the cards */
+@media(min-width:761px){
+  .tol-favourites{
+    grid-template-columns:minmax(250px,280px) minmax(0,1fr);
+    column-gap:clamp(52px,5.2vw,88px);
+  }
+  .tol-fav-intro{padding-left:0}
+  .tol-fav-track{margin-left:0;min-width:0}
+}
