@@ -1609,3 +1609,12 @@ button,input,select,textarea{font-size:16px}
   .contact-form .btn,.kerala-enquiry-form .kerala-primary-btn{width:100%;justify-content:center}
   .kerala-builder-fields{grid-template-columns:1fr}
 }
+
+/* Trip of Life text-only brand wordmark */
+.tol-wordmark{display:flex;flex-direction:column;gap:0;color:#1b2d52;font:700 21px/1.05 Manrope,sans-serif;letter-spacing:-.9px;white-space:nowrap}
+.tol-wordmark b{font-weight:500;color:#4169e1}
+.tol-wordmark small{display:block;margin-top:5px;font:600 8px/1.2 "DM Sans",sans-serif;letter-spacing:1.55px;color:#8190ab}
+.brand-light .tol-wordmark{color:#fff}
+.brand-light .tol-wordmark b{color:#dce7ff}
+.brand-light .tol-wordmark small{color:#a9b8d4}
+@media(max-width:520px){.tol-wordmark{font-size:19px}.tol-wordmark small{font-size:7px;letter-spacing:1.25px}}
